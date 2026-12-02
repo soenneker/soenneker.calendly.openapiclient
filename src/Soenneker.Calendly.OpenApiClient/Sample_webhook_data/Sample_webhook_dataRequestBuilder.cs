@@ -34,7 +34,7 @@ namespace Soenneker.Calendly.OpenApiClient.Sample_webhook_data
         {
         }
         /// <summary>
-        /// Test your webhook subscription&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `webhooks:read`&lt;/Info&gt;
+        /// Get a sample webhook payload for the specified event, so you can see the payload shape without a booking.The sample is built from data in your account. It can contain real meeting links and email addresses.This endpoint does not send a delivery to your callback URL. To send a signed test event to your endpoint, use the endpoint tester. See [Send a signed test event](https://developer.calendly.com/docs/webhooks/overview#send-a-signed-test-event).&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `webhooks:read`&lt;/Info&gt;
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Calendly.OpenApiClient.Models.WebhookPayload"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Calendly.OpenApiClient.Sample_webhook_data
             return await RequestAdapter.SendAsync<global::Soenneker.Calendly.OpenApiClient.Models.WebhookPayload>(requestInfo, global::Soenneker.Calendly.OpenApiClient.Models.WebhookPayload.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Test your webhook subscription&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `webhooks:read`&lt;/Info&gt;
+        /// Get a sample webhook payload for the specified event, so you can see the payload shape without a booking.The sample is built from data in your account. It can contain real meeting links and email addresses.This endpoint does not send a delivery to your callback URL. To send a signed test event to your endpoint, use the endpoint tester. See [Send a signed test event](https://developer.calendly.com/docs/webhooks/overview#send-a-signed-test-event).&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `webhooks:read`&lt;/Info&gt;
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Calendly.OpenApiClient.Sample_webhook_data
             return new global::Soenneker.Calendly.OpenApiClient.Sample_webhook_data.Sample_webhook_dataRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Test your webhook subscription&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `webhooks:read`&lt;/Info&gt;
+        /// Get a sample webhook payload for the specified event, so you can see the payload shape without a booking.The sample is built from data in your account. It can contain real meeting links and email addresses.This endpoint does not send a delivery to your callback URL. To send a signed test event to your endpoint, use the endpoint tester. See [Send a signed test event](https://developer.calendly.com/docs/webhooks/overview#send-a-signed-test-event).&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `webhooks:read`&lt;/Info&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Sample_webhook_dataRequestBuilderGetQueryParameters 

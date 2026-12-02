@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Calendly.OpenApiClient.Models
 {
-    /// <summary>Indicates if the webhook subscription is &quot;active&quot; or &quot;disabled&quot;</summary>
+    /// <summary>Indicates if the webhook subscription is &quot;active&quot; or &quot;disabled&quot;. Calendly disables a subscription after 24 hours of unresolved delivery failures. To receive events again, create a new subscription. See [Delivery, retries and failures](https://developer.calendly.com/docs/webhooks/overview#delivery-retries-and-failures).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WebhookSubscriptionState
     {
