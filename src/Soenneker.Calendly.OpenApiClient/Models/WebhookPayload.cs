@@ -33,7 +33,7 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         /// <summary>The moment when the webhook payload was created (e.g. &quot;2020-01-02T03:04:05.678123Z&quot;)</summary>
         public DateTimeOffset? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private DateTimeOffset? _explicitNullValueCreatedAt = default!;
-        /// <summary>The user who created the webhook</summary>
+        /// <summary>The user who created the webhook subscription. This value matches the `creator` of the subscription. To identify the connected account in a multi-account app, see [Route deliveries in a multi-account app](https://developer.calendly.com/docs/webhooks/overview#route-deliveries-in-a-multi-account-app).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CreatedBy { get => _explicitNullValueCreatedBy; set { _explicitNullValueCreatedBy = value; AdditionalData?.Remove("created_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_by"); else _explicitNullProperties?.Remove("created_by"); } }

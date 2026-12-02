@@ -68,7 +68,7 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         /// <summary>Indicates whether the webhook subscription scope is `organization`, `user`, or `group`</summary>
         public global::Soenneker.Calendly.OpenApiClient.Models.CreatewebhooksRequestScope? Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }
         private global::Soenneker.Calendly.OpenApiClient.Models.CreatewebhooksRequestScope? _explicitNullValueScope = default!;
-        /// <summary>Optional secret key shared between your application and Calendly. See https://developer.calendly.com/api-docs/overview/webhooks/webhook-signatures for additional information.</summary>
+        /// <summary>Optional secret key shared between your application and Calendly. See https://developer.calendly.com/docs/webhooks/overview#verify-the-signature for additional information.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SigningKey { get => _explicitNullValueSigningKey; set { _explicitNullValueSigningKey = value; AdditionalData?.Remove("signing_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signing_key"); else _explicitNullProperties?.Remove("signing_key"); } }
@@ -78,7 +78,7 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         public string SigningKey { get => _explicitNullValueSigningKey; set { _explicitNullValueSigningKey = value; AdditionalData?.Remove("signing_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signing_key"); else _explicitNullProperties?.Remove("signing_key"); } }
         private string _explicitNullValueSigningKey = default!;
 #endif
-        /// <summary>The URL where you want to receive POST requests for events you are subscribed to.</summary>
+        /// <summary>The URL where you want to receive POST requests for events you are subscribed to. The URL must be public and must include a scheme. Use `https`. You cannot change the URL after you create the subscription. In one organization, subscriptions for the same user cannot share a URL. See [Callback URL requirements](https://developer.calendly.com/docs/webhooks/overview#callback-url-requirements).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get => _explicitNullValueUrl; set { _explicitNullValueUrl = value; AdditionalData?.Remove("url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url"); else _explicitNullProperties?.Remove("url"); } }

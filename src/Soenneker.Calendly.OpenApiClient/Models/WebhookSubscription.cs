@@ -99,13 +99,13 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         public string Organization { get => _explicitNullValueOrganization; set { _explicitNullValueOrganization = value; AdditionalData?.Remove("organization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization"); else _explicitNullProperties?.Remove("organization"); } }
         private string _explicitNullValueOrganization = default!;
 #endif
-        /// <summary>The date and time the webhook subscription is retried</summary>
+        /// <summary>The date and time Calendly started to retry a failed delivery. The value is null when no delivery failure is unresolved. See [Delivery, retries and failures](https://developer.calendly.com/docs/webhooks/overview#delivery-retries-and-failures).</summary>
         public DateTimeOffset? RetryStartedAt { get => _explicitNullValueRetryStartedAt; set { _explicitNullValueRetryStartedAt = value; AdditionalData?.Remove("retry_started_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retry_started_at"); else _explicitNullProperties?.Remove("retry_started_at"); } }
         private DateTimeOffset? _explicitNullValueRetryStartedAt = default!;
         /// <summary>The scope of the webhook subscription</summary>
         public global::Soenneker.Calendly.OpenApiClient.Models.WebhookSubscriptionScope? Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }
         private global::Soenneker.Calendly.OpenApiClient.Models.WebhookSubscriptionScope? _explicitNullValueScope = default!;
-        /// <summary>Indicates if the webhook subscription is &quot;active&quot; or &quot;disabled&quot;</summary>
+        /// <summary>Indicates if the webhook subscription is &quot;active&quot; or &quot;disabled&quot;. Calendly disables a subscription after 24 hours of unresolved delivery failures. To receive events again, create a new subscription. See [Delivery, retries and failures](https://developer.calendly.com/docs/webhooks/overview#delivery-retries-and-failures).</summary>
         public global::Soenneker.Calendly.OpenApiClient.Models.WebhookSubscriptionState? State { get => _explicitNullValueState; set { _explicitNullValueState = value; AdditionalData?.Remove("state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("state"); else _explicitNullProperties?.Remove("state"); } }
         private global::Soenneker.Calendly.OpenApiClient.Models.WebhookSubscriptionState? _explicitNullValueState = default!;
         /// <summary>The moment when the webhook subscription was last updated (e.g. &quot;2020-01-02T03:04:05.678123Z&quot;)</summary>
