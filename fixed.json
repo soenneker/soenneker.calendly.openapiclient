@@ -941,7 +941,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/users/{uuid}": {
@@ -1053,7 +1054,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/users/me": {
@@ -1938,7 +1940,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -2091,7 +2094,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "post": {
         "tags": [
@@ -2292,7 +2296,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -2393,7 +2398,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "get": {
         "tags": [
@@ -2489,7 +2495,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -2606,7 +2613,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "delete": {
         "tags": [
@@ -2684,7 +2692,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -3232,7 +3241,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "get": {
         "tags": [
@@ -3401,7 +3411,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/webhook_subscriptions/{webhookUuid}": {
@@ -3499,7 +3510,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "delete": {
         "tags": [
@@ -3569,7 +3581,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -3715,7 +3728,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/data_compliance/deletion/invitees": {
@@ -3831,7 +3845,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/invitee_no_shows/{uuid}": {
@@ -3921,7 +3936,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "delete": {
         "tags": [
@@ -3991,7 +4007,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -4238,7 +4255,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/group_relationships": {
@@ -4443,7 +4461,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/group_relationships/{uuid}": {
@@ -4593,7 +4612,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/organizations/{uuid}": {
@@ -4675,7 +4695,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -5089,7 +5110,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -5252,7 +5274,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/routing_form_submissions/{uuid}": {
@@ -5971,7 +5994,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/polls/{uuid}": {
@@ -6367,7 +6391,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "post": {
         "tags": [
@@ -6630,7 +6655,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/shares/{uuid}": {
@@ -6816,7 +6842,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "delete": {
         "tags": [
@@ -6919,7 +6946,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -7092,7 +7120,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/user_availability_schedules": {
@@ -7263,7 +7292,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "post": {
         "tags": [
@@ -7563,7 +7593,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/user_availability_schedules/{uuid}": {
@@ -7658,7 +7689,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "patch": {
         "tags": [
@@ -7961,7 +7993,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -8307,7 +8340,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/event_type_memberships": {
@@ -8499,7 +8533,8 @@
           {
             "oauth2": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/user_holiday_sets/{uuid}": {
@@ -9257,7 +9292,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "patch": {
         "tags": [
@@ -9387,7 +9423,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/teams": {
@@ -9473,7 +9510,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/teams/{teamUuid}": {
@@ -9533,7 +9571,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -9673,7 +9712,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/outgoing_communications": {
@@ -9804,7 +9844,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/groups": {
@@ -10028,7 +10069,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/event_type_availability_schedules": {
@@ -10161,7 +10203,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "patch": {
         "tags": [
@@ -10592,7 +10635,131 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
+      }
+    },
+    "/user_holidays": {
+      "get": {
+        "tags": [
+          "Availability"
+        ],
+        "summary": "List User Holidays",
+        "description": "Returns a list of holidays in the holiday country for the user that you specify in \u0060user\u0060. The collection includes every holiday in that country, whether or not the user observes it. Holidays the user does not observe have \u0060enabled: false\u0060. If the user has turned off holidays for their country, every item has \u0060enabled: false\u0060. The collection is not empty.\n\nThe response returns the full collection. Calendly returns at most one entry per predefined holiday in the user\u0027s country, so the collection has fewer than 100 items. It does not support \u0060count\u0060, \u0060page_token\u0060, or a \u0060pagination\u0060 object.\n\nThe default order matches Calendly\u0027s predefined holiday order for that country.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060availability:read\u0060\n\u003C/Info\u003E",
+        "operationId": "ListUserHolidays",
+        "parameters": [
+          {
+            "name": "user",
+            "in": "query",
+            "description": "The URI of the user whose holidays should be returned. Must be the authenticated user. Another user returns 403.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-client-original-format": "uri"
+            },
+            "example": "https://api.calendly.com/users/AAAAAAAAAAAAAAAA"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListUserHolidays200Response"
+                },
+                "examples": {
+                  "User Holidays": {
+                    "value": {
+                      "collection": [
+                        {
+                          "key": "US.IND",
+                          "name": "Independence Day",
+                          "country": "US",
+                          "enabled": true,
+                          "next_date": "2027-07-04",
+                          "observed": false
+                        },
+                        {
+                          "key": "US.JNT",
+                          "name": "Juneteenth National Independence Day",
+                          "country": "US",
+                          "enabled": true,
+                          "next_date": "2027-06-18",
+                          "observed": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/INVALID_ARGUMENT"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "Permission denied or insufficient scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedAndScopesForbiddenResponseError"
+                },
+                "examples": {
+                  "Caller does not have access": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource."
+                    }
+                  },
+                  "Caller has insufficient scope": {
+                    "value": {
+                      "title": "Insufficient scope",
+                      "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                      "required_scopes": [
+                        "availability:read",
+                        "availability:write",
+                        "event_guests:read",
+                        "event_types:write",
+                        "groups:read",
+                        "organizations:read",
+                        "routing_forms:read",
+                        "scheduled_events:read",
+                        "scheduled_events:write",
+                        "scheduling_links:write",
+                        "shares:write",
+                        "users:read",
+                        "webhooks:read",
+                        "webhooks:write"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "429": {
+            "$ref": "#/components/responses/RATE_LIMIT_EXCEEDED"
+          },
+          "500": {
+            "$ref": "#/components/responses/UNKNOWN"
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          },
+          {
+            "personal_access_token": []
+          }
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/meeting_recaps": {
@@ -10790,7 +10957,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/meeting_recaps/{uuid}/transcript": {
@@ -11141,7 +11309,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "delete": {
         "tags": [
@@ -11214,7 +11383,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -11788,7 +11958,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "post": {
         "tags": [
@@ -12118,7 +12289,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/contacts/custom_field_definitions/{uuid}": {
@@ -12295,7 +12467,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -12572,7 +12745,7 @@
           "Contacts"
         ],
         "summary": "List Contact Lists",
-        "description": "Returns the user\u0027s saved contact groupings: Lists (\u0060static_list\u0060) and Views (\u0060dynamic_view\u0060). This endpoint returns contact lists, not contacts. To get the contacts in a List or View, use List Contacts with the \u0060contact_list\u0060 filter.\n\nAll of the user\u0027s Lists and Views come back in one response, without pages. A user can have at most 25 Lists and Views. \u0060pagination.count\u0060 is the number of Lists and Views returned, and the other \u0060pagination\u0060 fields are always \u0060null\u0060.\n\nThe order is the same as in the Calendly web app. Views that a CSV import creates are not returned, but they count toward the limit of 25 Lists and Views.\n\n\u0060contact_count\u0060 is set for every List. It is \u0060null\u0060 for every View.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060contacts:read\u0060\n\u003C/Info\u003E",
+        "description": "Returns the user\u0027s saved contact groupings: Lists (\u0060static_list\u0060) and Views (\u0060dynamic_view\u0060). This endpoint returns contact lists, not contacts. To get the contacts in a List or View, use List Contacts with the \u0060contact_list\u0060 filter.\n\nAll of the user\u0027s Lists and Views come back in one response, without pages. A user can have at most 25 Lists and Views. \u0060pagination.count\u0060 is the number of Lists and Views returned, and the other \u0060pagination\u0060 fields are always \u0060null\u0060.\n\nThe order is the same as in the Calendly web app. Views that a CSV import creates are not returned, but they count toward the limit of 25 Lists and Views.\n\n\u0060contact_count\u0060 is the number of contacts in each List or View. For a List, it is the number of members. For a View, it is the number of contacts that currently match the saved filters of the View. It is \u0060null\u0060 when the count is not available, for example when the count times out.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060contacts:read\u0060\n\u003C/Info\u003E",
         "operationId": "ListContactLists",
         "parameters": [
           {
@@ -12606,7 +12779,7 @@
                           "uri": "https://api.calendly.com/contact_lists/BBBBBBBBBBBBBBBB",
                           "name": "Upcoming Meetings",
                           "type": "dynamic_view",
-                          "contact_count": null
+                          "contact_count": 17
                         }
                       ],
                       "pagination": {
@@ -12675,7 +12848,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "post": {
         "tags": [
@@ -12850,7 +13024,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       }
     },
     "/contact_lists/{uuid}": {
@@ -12876,7 +13051,7 @@
                         "uri": "https://api.calendly.com/contact_lists/BBBBBBBBBBBBBBBB",
                         "name": "Upcoming Meetings",
                         "type": "dynamic_view",
-                        "contact_count": null
+                        "contact_count": 17
                       }
                     }
                   }
@@ -12940,7 +13115,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "patch": {
         "tags": [
@@ -13042,7 +13218,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -13287,7 +13464,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -13494,6 +13672,7 @@
             "personal_access_token": []
           }
         ],
+        "x-zapier-exclude": true,
         "x-fern-examples": [
           {
             "name": "Open reminders due on a date, all contacts",
@@ -13812,7 +13991,8 @@
           {
             "personal_access_token": []
           }
-        ]
+        ],
+        "x-zapier-exclude": true
       },
       "parameters": [
         {
@@ -17345,6 +17525,50 @@
         },
         "description": "Representation of a supported holiday"
       },
+      "UserHoliday": {
+        "title": "UserHoliday",
+        "required": [
+          "key",
+          "name",
+          "country",
+          "enabled",
+          "next_date",
+          "observed"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Calendly\u0027s identifier for the holiday, including its country, for example \u0060US.IND\u0060. Unique across countries.",
+            "example": "US.IND"
+          },
+          "name": {
+            "type": "string",
+            "description": "Holiday name, for example Independence Day.",
+            "example": "Independence Day"
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 code of the holiday\u0027s country, for example \u0060US\u0060.",
+            "example": "US"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the user observes this holiday. When \u0060true\u0060, the user is unavailable on \u0060next_date\u0060 for every schedule and Event Type, and date-specific hours on that date do not open any time."
+          },
+          "next_date": {
+            "type": "string",
+            "description": "Next date the holiday is observed, in \u0060YYYY-MM-DD\u0060 format.",
+            "format": "date",
+            "example": "2027-07-04"
+          },
+          "observed": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 when \u0060next_date\u0060 has been moved from the holiday\u0027s actual date, for example to the nearest weekday."
+          }
+        },
+        "description": "A holiday from Calendly\u0027s predefined list for the user\u0027s country, and whether the user observes it. The response does not include a \u0060uri\u0060 field."
+      },
       "MeetingLocation": {
         "title": "MeetingLocation",
         "required": [
@@ -17844,7 +18068,7 @@
           "contact_count": {
             "minimum": 0,
             "type": "integer",
-            "description": "The number of contacts on a \u0060static_list\u0060. Always set for a \u0060static_list\u0060. It is \u0060null\u0060 for a \u0060dynamic_view\u0060.",
+            "description": "The number of contacts in the List or View. For a List (\u0060static_list\u0060), the number of members. For a View (\u0060dynamic_view\u0060), the number of contacts that currently match the saved filters of the View. \u0060null\u0060 when the count is not available, for example when the count times out.",
             "nullable": true,
             "example": 42
           }
@@ -23916,6 +24140,21 @@
         "properties": {
           "resource": {
             "$ref": "#/components/schemas/EventTypeAvailabilitySchedule"
+          }
+        }
+      },
+      "ListUserHolidays200Response": {
+        "required": [
+          "collection"
+        ],
+        "type": "object",
+        "properties": {
+          "collection": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserHoliday"
+            },
+            "description": "The holidays for the user that you specify in \u0060user\u0060 in their holiday country. Calendly returns at most one entry per predefined holiday in that country, so the array has fewer than 100 items. The response is not paginated. It does not support \u0060count\u0060, \u0060page_token\u0060, or a \u0060pagination\u0060 object."
           }
         }
       },

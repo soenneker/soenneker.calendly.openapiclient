@@ -30,7 +30,7 @@ namespace Soenneker.Calendly.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The number of contacts on a `static_list`. Always set for a `static_list`. It is `null` for a `dynamic_view`.</summary>
+        /// <summary>The number of contacts in the List or View. For a List (`static_list`), the number of members. For a View (`dynamic_view`), the number of contacts that currently match the saved filters of the View. `null` when the count is not available, for example when the count times out.</summary>
         public int? ContactCount { get => _explicitNullValueContactCount; set { _explicitNullValueContactCount = value; AdditionalData?.Remove("contact_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contact_count"); else _explicitNullProperties?.Remove("contact_count"); } }
         private int? _explicitNullValueContactCount = default!;
         /// <summary>The name of the List or View.</summary>
