@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Calendly.OpenApiClient.Models;
+using Soenneker.Calendly.OpenApiClient.User_holidays.Item;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,18 @@ namespace Soenneker.Calendly.OpenApiClient.User_holidays
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class User_holidaysRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>Gets an item from the Soenneker.Calendly.OpenApiClient.user_holidays.item collection</summary>
+        /// <param name="position">Calendly&apos;s identifier for the holiday, including its country, for example `US.IND`. Unique across countries.</param>
+        /// <returns>A <see cref="global::Soenneker.Calendly.OpenApiClient.User_holidays.Item.WithKeyItemRequestBuilder"/></returns>
+        public global::Soenneker.Calendly.OpenApiClient.User_holidays.Item.WithKeyItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                urlTplParams.Add("key", position);
+                return new global::Soenneker.Calendly.OpenApiClient.User_holidays.Item.WithKeyItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Calendly.OpenApiClient.User_holidays.User_holidaysRequestBuilder"/> and sets the default values.
         /// </summary>

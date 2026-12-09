@@ -708,6 +708,7 @@
                           "custom_questions": [
                             {
                               "name": "Company Name",
+                              "uuid": "00000000-0000-4000-8000-000000000001",
                               "type": "string",
                               "position": 0,
                               "enabled": true,
@@ -717,6 +718,7 @@
                             },
                             {
                               "name": "What would you like to discuss?",
+                              "uuid": "00000000-0000-4000-8000-000000000002",
                               "type": "text",
                               "position": 0,
                               "enabled": true,
@@ -726,6 +728,7 @@
                             },
                             {
                               "name": "Number of employees",
+                              "uuid": "00000000-0000-4000-8000-000000000003",
                               "answer_choices": [
                                 "1",
                                 "2-10",
@@ -740,6 +743,7 @@
                             },
                             {
                               "name": "Multi-Select Question",
+                              "uuid": "00000000-0000-4000-8000-000000000004",
                               "answer_choices": [
                                 "Answer 1",
                                 "Answer 2",
@@ -754,6 +758,7 @@
                             },
                             {
                               "name": "Phone Number",
+                              "uuid": "00000000-0000-4000-8000-000000000005",
                               "type": "phone_number",
                               "position": 0,
                               "enabled": true,
@@ -1725,6 +1730,7 @@
                         "custom_questions": [
                           {
                             "name": "Company Name",
+                            "uuid": "00000000-0000-4000-8000-000000000001",
                             "type": "string",
                             "position": 0,
                             "enabled": true,
@@ -1734,6 +1740,7 @@
                           },
                           {
                             "name": "What would you like to discuss?",
+                            "uuid": "00000000-0000-4000-8000-000000000002",
                             "type": "text",
                             "position": 0,
                             "enabled": true,
@@ -1743,6 +1750,7 @@
                           },
                           {
                             "name": "Number of employees",
+                            "uuid": "00000000-0000-4000-8000-000000000003",
                             "answer_choices": [
                               "1",
                               "2-10",
@@ -1757,6 +1765,7 @@
                           },
                           {
                             "name": "Multi-Select Question",
+                            "uuid": "00000000-0000-4000-8000-000000000004",
                             "answer_choices": [
                               "Answer 1",
                               "Answer 2",
@@ -1771,6 +1780,7 @@
                           },
                           {
                             "name": "Phone Number",
+                            "uuid": "00000000-0000-4000-8000-000000000005",
                             "type": "phone_number",
                             "position": 0,
                             "enabled": true,
@@ -10762,6 +10772,147 @@
         "x-zapier-exclude": true
       }
     },
+    "/user_holidays/{key}": {
+      "patch": {
+        "tags": [
+          "Availability"
+        ],
+        "summary": "Update User Holiday",
+        "description": "Updates a user holiday for the user that you specify in \u0060user\u0060. Changes only the fields that you send.\n\nThe change applies to every schedule and Event Type. It applies every year the holiday recurs. There is no per-year exception.\n\nSetting the current value succeeds and returns the current state.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060availability:write\u0060\n\u003C/Info\u003E",
+        "operationId": "UpdateUserHoliday",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "description": "Calendly\u0027s identifier for the holiday, including its country, for example \u0060US.IND\u0060. Unique across countries.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "US.IND"
+          },
+          {
+            "name": "user",
+            "in": "query",
+            "description": "The URI of the user whose holiday should be updated. Must be the authenticated user. Another user returns 403.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "x-client-original-format": "uri"
+            },
+            "example": "https://api.calendly.com/users/AAAAAAAAAAAAAAAA"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserHolidayRequest"
+              },
+              "examples": {
+                "Disable holiday": {
+                  "value": {
+                    "enabled": false
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateUserHoliday200Response"
+                },
+                "examples": {
+                  "User Holiday": {
+                    "value": {
+                      "resource": {
+                        "key": "US.IND",
+                        "name": "Independence Day",
+                        "country": "US",
+                        "enabled": false,
+                        "next_date": "2027-07-04",
+                        "observed": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/INVALID_ARGUMENT"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "Permission denied or insufficient scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedAndScopesForbiddenResponseError"
+                },
+                "examples": {
+                  "Caller does not have access": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource."
+                    }
+                  },
+                  "Caller has insufficient scope": {
+                    "value": {
+                      "title": "Insufficient scope",
+                      "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                      "required_scopes": [
+                        "availability:read",
+                        "availability:write",
+                        "event_guests:read",
+                        "event_types:write",
+                        "groups:read",
+                        "organizations:read",
+                        "routing_forms:read",
+                        "scheduled_events:read",
+                        "scheduled_events:write",
+                        "scheduling_links:write",
+                        "shares:write",
+                        "users:read",
+                        "webhooks:read",
+                        "webhooks:write"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "429": {
+            "$ref": "#/components/responses/RATE_LIMIT_EXCEEDED"
+          },
+          "500": {
+            "$ref": "#/components/responses/UNKNOWN"
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          },
+          {
+            "personal_access_token": []
+          }
+        ],
+        "x-fern-ignore": true,
+        "x-zapier-exclude": true
+      }
+    },
     "/meeting_recaps": {
       "get": {
         "tags": [
@@ -14849,6 +15000,7 @@
           "custom_questions": [
             {
               "name": "Company Name",
+              "uuid": "00000000-0000-4000-8000-000000000001",
               "type": "string",
               "position": 0,
               "enabled": true,
@@ -14858,6 +15010,7 @@
             },
             {
               "name": "What would you like to discuss?",
+              "uuid": "00000000-0000-4000-8000-000000000002",
               "type": "text",
               "position": 0,
               "enabled": true,
@@ -14867,6 +15020,7 @@
             },
             {
               "name": "Number of employees",
+              "uuid": "00000000-0000-4000-8000-000000000003",
               "answer_choices": [
                 "1",
                 "2-10",
@@ -14881,6 +15035,7 @@
             },
             {
               "name": "Multi-Select Question",
+              "uuid": "00000000-0000-4000-8000-000000000004",
               "answer_choices": [
                 "Answer 1",
                 "Answer 2",
@@ -14895,6 +15050,7 @@
             },
             {
               "name": "Phone Number",
+              "uuid": "00000000-0000-4000-8000-000000000005",
               "type": "phone_number",
               "position": 0,
               "enabled": true,
@@ -19442,10 +19598,16 @@
           "include_other": {
             "type": "boolean",
             "description": "true if the custom question lets invitees record a written response in addition to single-select or multiple-select type of responses; false if it doesn\u2019t."
+          },
+          "uuid": {
+            "type": "string",
+            "description": "The unique identifier of the custom question. It does not change when the question is renamed or moved. It is not included for a managed Event Type, for a member\u0027s copy of a managed Event Type, or in webhook payloads.",
+            "format": "uuid"
           }
         },
         "example": {
           "name": "Company Name",
+          "uuid": "00000000-0000-4000-8000-000000000001",
           "type": "string",
           "position": 0,
           "enabled": true,
@@ -23403,6 +23565,17 @@
           }
         }
       },
+      "UpdateUserHolidayRequest": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the user observes this holiday. When \u0060true\u0060, the user is unavailable on \u0060next_date\u0060 for every schedule and Event Type, and date-specific hours on that date do not open any time."
+          }
+        },
+        "additionalProperties": false
+      },
       "ListMeetingRecaps200Response": {
         "required": [
           "collection",
@@ -24155,6 +24328,17 @@
               "$ref": "#/components/schemas/UserHoliday"
             },
             "description": "The holidays for the user that you specify in \u0060user\u0060 in their holiday country. Calendly returns at most one entry per predefined holiday in that country, so the array has fewer than 100 items. The response is not paginated. It does not support \u0060count\u0060, \u0060page_token\u0060, or a \u0060pagination\u0060 object."
+          }
+        }
+      },
+      "UpdateUserHoliday200Response": {
+        "required": [
+          "resource"
+        ],
+        "type": "object",
+        "properties": {
+          "resource": {
+            "$ref": "#/components/schemas/UserHoliday"
           }
         }
       },
