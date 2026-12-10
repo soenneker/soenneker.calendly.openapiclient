@@ -22,7 +22,7 @@ namespace Soenneker.Calendly.OpenApiClient.Event_type_available_times
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Event_type_available_timesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/event_type_available_times?end_time={end_time}&event_type={event_type}&start_time={start_time}", pathParameters)
+        public Event_type_available_timesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/event_type_available_times?end_time={end_time}&event_type={event_type}&start_time={start_time}{&include_unavailable*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace Soenneker.Calendly.OpenApiClient.Event_type_available_times
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Event_type_available_timesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/event_type_available_times?end_time={end_time}&event_type={event_type}&start_time={start_time}", rawUrl)
+        public Event_type_available_timesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/event_type_available_times?end_time={end_time}&event_type={event_type}&start_time={start_time}{&include_unavailable*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns a list of available times for an event type within a specified date range.**NOTE:*** Date range can be no greater than 31 days.* This endpoint does not support traditional keyset pagination.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:read`&lt;/Info&gt;
+        /// Returns a list of candidate times for an Event Type within a specified date range.By default the response contains only bookable (`available`) times.When you set `include_unavailable` to `true`, the response also includesunavailable candidate slots at the Event Type&apos;s slot interval. Eachunavailable entry can include one or more `unavailability_reasons` codes.**NOTE:*** Date range can be no greater than 31 days.* This endpoint does not support traditional keyset pagination.* Multiple reason codes can apply to one slot. Reason order has no meaning.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:read`&lt;/Info&gt;
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Calendly.OpenApiClient.Models.ListEventTypeAvailableTimes200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Calendly.OpenApiClient.Event_type_available_times
             return await RequestAdapter.SendAsync<global::Soenneker.Calendly.OpenApiClient.Models.ListEventTypeAvailableTimes200Response>(requestInfo, global::Soenneker.Calendly.OpenApiClient.Models.ListEventTypeAvailableTimes200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of available times for an event type within a specified date range.**NOTE:*** Date range can be no greater than 31 days.* This endpoint does not support traditional keyset pagination.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:read`&lt;/Info&gt;
+        /// Returns a list of candidate times for an Event Type within a specified date range.By default the response contains only bookable (`available`) times.When you set `include_unavailable` to `true`, the response also includesunavailable candidate slots at the Event Type&apos;s slot interval. Eachunavailable entry can include one or more `unavailability_reasons` codes.**NOTE:*** Date range can be no greater than 31 days.* This endpoint does not support traditional keyset pagination.* Multiple reason codes can apply to one slot. Reason order has no meaning.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:read`&lt;/Info&gt;
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Calendly.OpenApiClient.Event_type_available_times
             return new global::Soenneker.Calendly.OpenApiClient.Event_type_available_times.Event_type_available_timesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of available times for an event type within a specified date range.**NOTE:*** Date range can be no greater than 31 days.* This endpoint does not support traditional keyset pagination.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:read`&lt;/Info&gt;
+        /// Returns a list of candidate times for an Event Type within a specified date range.By default the response contains only bookable (`available`) times.When you set `include_unavailable` to `true`, the response also includesunavailable candidate slots at the Event Type&apos;s slot interval. Eachunavailable entry can include one or more `unavailability_reasons` codes.**NOTE:*** Date range can be no greater than 31 days.* This endpoint does not support traditional keyset pagination.* Multiple reason codes can apply to one slot. Reason order has no meaning.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:read`&lt;/Info&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Event_type_available_timesRequestBuilderGetQueryParameters 
@@ -113,6 +113,9 @@ namespace Soenneker.Calendly.OpenApiClient.Event_type_available_times
             [QueryParameter("event_type")]
             public string EventType { get; set; }
 #endif
+            /// <summary>When `true`, the response includes unavailable candidate time slots for therequested range. Each unavailable entry can include `unavailability_reasons`.Defaults to `false`. When you set this parameter to `true`, you must be anorganization admin or the owner of the Event Type. If you are not, the APIreturns `403 Forbidden`.</summary>
+            [QueryParameter("include_unavailable")]
+            public bool? IncludeUnavailable { get; set; }
             /// <summary>Start time of the requested availability range. Date cannot be in the past.</summary>
             [QueryParameter("start_time")]
             public DateTimeOffset? StartTime { get; set; }

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Calendly.OpenApiClient.Models
 {
     /// <summary>
-    /// An available meeting time slot for the given event type
+    /// A candidate meeting time slot for the given Event Type
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EventTypeAvailableTime : IAdditionalDataHolder, IParsable
@@ -26,14 +26,16 @@ namespace Soenneker.Calendly.OpenApiClient.Models
             else if (parseNode.GetChildNode("start_time") is { } nullNodeStartTime && nullNodeStartTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartTime = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
+            if (parseNode.GetChildNode("unavailability_reasons") is null) { _explicitNullValueUnavailabilityReasons = default!; _explicitNullProperties?.Remove("unavailability_reasons"); }
+            else if (parseNode.GetChildNode("unavailability_reasons") is { } nullNodeUnavailabilityReasons && nullNodeUnavailabilityReasons.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UnavailabilityReasons = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Total remaining invitees for this available time. For Group Event Type, more than one invitee can book in this available time. For all other Event Types, only one invitee can book in this available time.</summary>
+        /// <summary>Remaining invitees for this time slot when `status` is `available`. For a GroupEvent Type, more than one invitee can book in this available time. For all otherEvent Types, only one invitee can book in this available time. This value doesnot mean the slot can be booked. Use `status` to determine whether invitees canbook the slot. When `status` is `unavailable`, this value can be greater than`0`.</summary>
         public double? InviteesRemaining { get => _explicitNullValueInviteesRemaining; set { _explicitNullValueInviteesRemaining = value; AdditionalData?.Remove("invitees_remaining"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("invitees_remaining"); else _explicitNullProperties?.Remove("invitees_remaining"); } }
         private double? _explicitNullValueInviteesRemaining = default!;
-        /// <summary>The URL of the user’s scheduling site where invitees book this event type</summary>
+        /// <summary>The URL of the user’s scheduling site for this Event Type at this time. When`status` is `available`, invitees can book through this URL. This URL does notmean the slot can be booked. Use `status` to determine whether invitees can bookthe slot. When `status` is `unavailable`, the API still returns a URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SchedulingUrl { get => _explicitNullValueSchedulingUrl; set { _explicitNullValueSchedulingUrl = value; AdditionalData?.Remove("scheduling_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scheduling_url"); else _explicitNullProperties?.Remove("scheduling_url"); } }
@@ -46,7 +48,7 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         /// <summary>The moment the event was scheduled to start in UTC time</summary>
         public DateTimeOffset? StartTime { get => _explicitNullValueStartTime; set { _explicitNullValueStartTime = value; AdditionalData?.Remove("start_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_time"); else _explicitNullProperties?.Remove("start_time"); } }
         private DateTimeOffset? _explicitNullValueStartTime = default!;
-        /// <summary>Indicates that the open time slot is &quot;available&quot;</summary>
+        /// <summary>`available` when invitees can book the slot. `unavailable` when the slotcannot be booked. Responses that do not request unavailable slots containonly `available` entries.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
@@ -55,6 +57,16 @@ namespace Soenneker.Calendly.OpenApiClient.Models
 #else
         public string Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private string _explicitNullValueStatus = default!;
+#endif
+        /// <summary>Reasons the slot is unavailable. The API includes this field on`unavailable` entries when it can determine at least one reason. The APIcan omit the field or return an empty array when it cannot determine areason. Reason order has no meaning.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Calendly.OpenApiClient.Models.EventTypeUnavailabilityReason>? UnavailabilityReasons { get => _explicitNullValueUnavailabilityReasons; set { _explicitNullValueUnavailabilityReasons = value; AdditionalData?.Remove("unavailability_reasons"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unavailability_reasons"); else _explicitNullProperties?.Remove("unavailability_reasons"); } }
+        private List<global::Soenneker.Calendly.OpenApiClient.Models.EventTypeUnavailabilityReason>? _explicitNullValueUnavailabilityReasons = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Calendly.OpenApiClient.Models.EventTypeUnavailabilityReason> UnavailabilityReasons { get => _explicitNullValueUnavailabilityReasons; set { _explicitNullValueUnavailabilityReasons = value; AdditionalData?.Remove("unavailability_reasons"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unavailability_reasons"); else _explicitNullProperties?.Remove("unavailability_reasons"); } }
+        private List<global::Soenneker.Calendly.OpenApiClient.Models.EventTypeUnavailabilityReason> _explicitNullValueUnavailabilityReasons = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Calendly.OpenApiClient.Models.EventTypeAvailableTime"/> and sets the default values.
@@ -79,12 +91,13 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "invitees_remaining", n => { InviteesRemaining = n.GetDoubleValue(); } },
                 { "scheduling_url", n => { SchedulingUrl = n.GetStringValue(); } },
                 { "start_time", n => { StartTime = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
+                { "unavailability_reasons", n => { UnavailabilityReasons = n.GetCollectionOfObjectValues<global::Soenneker.Calendly.OpenApiClient.Models.EventTypeUnavailabilityReason>(global::Soenneker.Calendly.OpenApiClient.Models.EventTypeUnavailabilityReason.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -98,6 +111,7 @@ namespace Soenneker.Calendly.OpenApiClient.Models
             writer.WriteStringValue("scheduling_url", SchedulingUrl);
             writer.WriteDateTimeOffsetValue("start_time", StartTime);
             writer.WriteStringValue("status", Status);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Calendly.OpenApiClient.Models.EventTypeUnavailabilityReason>("unavailability_reasons", UnavailabilityReasons);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

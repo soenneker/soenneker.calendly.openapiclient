@@ -5622,7 +5622,7 @@
           "Event Types"
         ],
         "summary": "List Event Type Available Times",
-        "description": "Returns a list of available times for an event type within a specified date range.\n\n**NOTE:**\n* Date range can be no greater than 31 days.\n* This endpoint does not support traditional keyset pagination.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:read\u0060\n\u003C/Info\u003E",
+        "description": "Returns a list of candidate times for an Event Type within a specified date range.\nBy default the response contains only bookable (\u0060available\u0060) times.\n\nWhen you set \u0060include_unavailable\u0060 to \u0060true\u0060, the response also includes\nunavailable candidate slots at the Event Type\u0027s slot interval. Each\nunavailable entry can include one or more \u0060unavailability_reasons\u0060 codes.\n\n**NOTE:**\n* Date range can be no greater than 31 days.\n* This endpoint does not support traditional keyset pagination.\n* Multiple reason codes can apply to one slot. Reason order has no meaning.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:read\u0060\n\u003C/Info\u003E",
         "operationId": "ListEventTypeAvailableTimes",
         "parameters": [
           {
@@ -5657,6 +5657,9 @@
               "format": "date-time"
             },
             "example": "2020-01-08T00:00:00.000000Z"
+          },
+          {
+            "$ref": "#/components/parameters/IncludeUnavailable"
           }
         ],
         "responses": {
@@ -5688,6 +5691,32 @@
                           "invitees_remaining": 3,
                           "start_time": "2020-01-07T23:00:00.000000Z",
                           "scheduling_url": "https://calendly.com/acmesales/discovery-call/2020-01-07T23:00:00Z?month=2020-01\u0026date=2020-01-07"
+                        }
+                      ]
+                    }
+                  },
+                  "Event Type Available Times with diagnostics": {
+                    "value": {
+                      "collection": [
+                        {
+                          "status": "available",
+                          "invitees_remaining": 2,
+                          "start_time": "2026-10-22T16:00:00.000000Z",
+                          "scheduling_url": "https://calendly.com/example/event/2026-10-22T16:00:00Z"
+                        },
+                        {
+                          "status": "unavailable",
+                          "invitees_remaining": 1,
+                          "start_time": "2026-10-22T16:30:00.000000Z",
+                          "scheduling_url": "https://calendly.com/example/event/2026-10-22T16:30:00Z",
+                          "unavailability_reasons": [
+                            {
+                              "code": "CALENDAR"
+                            },
+                            {
+                              "code": "DAYMAX"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -10649,6 +10678,370 @@
         "x-zapier-exclude": true
       }
     },
+    "/event_type_notification_settings": {
+      "get": {
+        "tags": [
+          "Event Types"
+        ],
+        "summary": "List Event Type Notification Settings",
+        "description": "Returns a list of Event Type notification settings. The list holds one item for the Event Type in \u0060event_type\u0060. The item shows the email reminder, the text reminder, and the follow-up email that Calendly sends to invitees of the Event Type.\n\nThe collection always holds exactly one item and is not paginated.\n\nThe authenticated user must be able to view the Event Type. This is the same check as \u0060GET /event_types/{uuid}\u0060. Otherwise, the request returns 403.\n\nAn Event Type that has never been customized returns the defaults. The reminders and the follow-up are off (\u0060enabled\u0060 is \u0060false\u0060). The response still includes default \u0060timings\u0060: 24 hours before the event for reminders, and 1 hour after the event for the follow-up. Calendly uses those timings only when the notification is on. The text is the default text in the Event Type\u0027s \u0060locale\u0060. For more detail, see [Default settings](/docs/api-guides/event-type-notifications#default-settings).\n\nThe response shows the saved settings. A setting saved before a plan change stays in place, but Calendly may not use it. Each affected field tells you what Calendly does.\n\nTo learn how these settings differ from Workflows, and which template variables each field accepts, see [Event Type notifications](/docs/api-guides/event-type-notifications).\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:read\u0060\n\u003C/Info\u003E",
+        "operationId": "ListEventTypeNotificationSettings",
+        "parameters": [
+          {
+            "name": "event_type",
+            "in": "query",
+            "description": "Returns the notification settings of this Event Type. Use the Event Type\u0027s URI.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://api.calendly.com/event_types/AAAAAAAAAAAAAAAA",
+              "x-client-original-format": "uri"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListEventTypeNotificationSettings200Response"
+                },
+                "examples": {
+                  "Default settings": {
+                    "value": {
+                      "collection": [
+                        {
+                          "event_type": "https://api.calendly.com/event_types/AAAAAAAAAAAAAAAA",
+                          "email_reminder": {
+                            "enabled": false,
+                            "subject": "Reminder: {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}}",
+                            "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThis is a friendly reminder that your {{event_name}} with {{my_name}} is at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E",
+                            "timings": [
+                              {
+                                "interval": 24,
+                                "unit": "hours"
+                              }
+                            ]
+                          },
+                          "text_reminder": {
+                            "enabled": false,
+                            "body": "Reminder: {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}}",
+                            "timings": [
+                              {
+                                "interval": 24,
+                                "unit": "hours"
+                              }
+                            ]
+                          },
+                          "email_follow_up": {
+                            "enabled": false,
+                            "subject": "Thank you for your time!",
+                            "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThank you for attending {{event_name}} at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003EPlease respond to this email with any feedback or additional requests.\u003C/p\u003E",
+                            "timings": [
+                              {
+                                "interval": 1,
+                                "unit": "hours"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "Customized settings": {
+                    "value": {
+                      "collection": [
+                        {
+                          "event_type": "https://api.calendly.com/event_types/AAAAAAAAAAAAAAAA",
+                          "email_reminder": {
+                            "enabled": true,
+                            "subject": "Reminder: {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}}",
+                            "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThis is a friendly reminder that your {{event_name}} with {{my_name}} is at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E",
+                            "timings": [
+                              {
+                                "interval": 1,
+                                "unit": "days"
+                              },
+                              {
+                                "interval": 2,
+                                "unit": "hours"
+                              }
+                            ]
+                          },
+                          "text_reminder": {
+                            "enabled": true,
+                            "body": "Reminder: {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}}",
+                            "timings": [
+                              {
+                                "interval": 30,
+                                "unit": "minutes"
+                              }
+                            ]
+                          },
+                          "email_follow_up": {
+                            "enabled": true,
+                            "subject": "Thank you for your time!",
+                            "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThank you for attending {{event_name}} at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003EPlease respond to this email with any feedback or additional requests.\u003C/p\u003E",
+                            "timings": [
+                              {
+                                "interval": 2,
+                                "unit": "days"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/INVALID_ARGUMENT"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "Permission denied or insufficient scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedAndScopesForbiddenResponseError"
+                },
+                "examples": {
+                  "Caller does not have access": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource."
+                    }
+                  },
+                  "Caller has insufficient scope": {
+                    "value": {
+                      "title": "Insufficient scope",
+                      "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                      "required_scopes": [
+                        "availability:read",
+                        "availability:write",
+                        "event_guests:read",
+                        "event_types:write",
+                        "groups:read",
+                        "organizations:read",
+                        "routing_forms:read",
+                        "scheduled_events:read",
+                        "scheduled_events:write",
+                        "scheduling_links:write",
+                        "shares:write",
+                        "users:read",
+                        "webhooks:read",
+                        "webhooks:write"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "429": {
+            "$ref": "#/components/responses/RATE_LIMIT_EXCEEDED"
+          },
+          "500": {
+            "$ref": "#/components/responses/UNKNOWN"
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          },
+          {
+            "personal_access_token": []
+          }
+        ],
+        "x-fern-ignore": true
+      },
+      "patch": {
+        "tags": [
+          "Event Types"
+        ],
+        "summary": "Update Event Type Notification Settings",
+        "description": "Updates the notification settings of an Event Type. Changes only the fields that you send.\n\nSend at least one field. You can change \u0060email_reminder\u0060, \u0060text_reminder\u0060, and \u0060email_follow_up\u0060. Each nested object that you send must include at least one property. Other fields return 400 with the code \u0060unknown_field\u0060. Omitted fields, and omitted properties of a nested object, do not change. For example, \u0060{\u0022email_reminder\u0022: {\u0022enabled\u0022: true}}\u0060 turns on email reminders and keeps their text and timings.\n\n\u0060null\u0060 for a \u0060subject\u0060 or \u0060body\u0060 restores the default text. \u0060\u0022\u0022\u0060 is not allowed for \u0060subject\u0060 or \u0060body\u0060. \u0060null\u0060 is not allowed for \u0060enabled\u0060 or \u0060timings\u0060.\n\n\u0060timings\u0060 replaces the full list. To add a reminder, get the current timings and send the full list. Each timing must be unique. The API sorts the timings latest first.\n\nEach of these errors returns 400, with a \u0060details\u0060 entry that names the field:\n- More than 3 timings for a reminder, or more than 1 for the follow-up (\u0060too_many_timings\u0060).\n- The same timing two or more times (\u0060duplicate_timing\u0060).\n- An \u0060interval\u0060 that is not a whole number or that is below the minimum, or a \u0060unit\u0060 that is not \u0060minutes\u0060, \u0060hours\u0060, or \u0060days\u0060 (\u0060invalid_timing\u0060).\n- An unknown template variable (\u0060invalid_template_variable\u0060). The error message lists the variables that the field accepts.\n- Invalid template syntax (\u0060invalid_template_syntax\u0060).\n- A \u0060text_reminder.body\u0060 longer than 180 characters (\u0060text_reminder_too_long\u0060). Each variable counts as its average length.\n- A link in a \u0060subject\u0060 or \u0060body\u0060 that the Calendly link safety check blocks (\u0060link_not_allowed\u0060).\n- A link in \u0060text_reminder.body\u0060 through a URL shortener, or to a domain that Calendly does not allow (\u0060link_not_allowed\u0060).\n\nThe authenticated user must be able to edit the Event Type. This is the same check as when the user edits the Event Type in Calendly. An organization admin can edit the Event Types of other members where Calendly allows it. Otherwise, the request returns 403.\n\nIf the user can edit the Event Type, but the account plan does not include the feature that the Event Type needs, the request returns 403 with the code \u0060feature_not_in_plan\u0060. Examples are round robin, collective, multi-pool, team scheduling, or group Event Types. This \u0060details\u0060 entry does not name a field.\n\nThese conditions also return 403, with a \u0060details\u0060 entry that names the field:\n- An admin locked the notifications of a managed Event Type (\u0060field_locked\u0060). Each field that you send has its own \u0060details\u0060 entry, even when you send the current values.\n- The plan of the organization owner does not include a feature that the change needs (\u0060feature_not_in_plan\u0060).\n  - Turning on email reminders that are off needs email reminders.\n  - Turning on text reminders that are off needs text reminders.\n  - Turning on follow-up emails that are off needs email follow-ups.\n  - A \u0060subject\u0060 or \u0060body\u0060 that is different from both the saved text and the default text needs custom notification text. For \u0060text_reminder.body\u0060, it needs text reminders.\n  - Turning a notification off, sending the current values, restoring the default text, and changing timings do not need a notification feature.\n- The organization does not allow text messages, and you send \u0060text_reminder.enabled: true\u0060 (\u0060text_messages_disabled\u0060). This applies even when text reminders are already on.\n- Calendly does not let the user customize notifications at this time, and a \u0060subject\u0060 or \u0060body\u0060 is different from both the saved text and the default text (\u0060notification_customization_restricted\u0060). Turning a notification on or off is not a customization.\n\nCalendly sets the reminder times when an invitee books. Turning on a reminder or changing its timings applies to new bookings only. Turning off a reminder also stops the reminders that are already scheduled for existing bookings.\n\nIf the request passes the checks above, sending the current values succeeds and returns the current settings. The Event Type and its other settings do not change. This endpoint does not fire the \u0060event_type.updated\u0060 webhook event.\n\nTo learn how these settings differ from Workflows, and which template variables each field accepts, see [Event Type notifications](/docs/api-guides/event-type-notifications).\n\nEach feature below applies only to the matching change under \u0060feature_not_in_plan\u0060 above.\n\n**Note:** Requires custom notification text on your plan.\n\n**Note:** Requires email reminders on your plan.\n\n**Note:** Requires text reminders on your plan.\n\n**Note:** Requires email follow-ups on your plan.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
+        "operationId": "UpdateEventTypeNotificationSettings",
+        "parameters": [
+          {
+            "name": "event_type",
+            "in": "query",
+            "description": "Changes the notification settings of this Event Type. Use the Event Type\u0027s URI.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://api.calendly.com/event_types/AAAAAAAAAAAAAAAA",
+              "x-client-original-format": "uri"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequest"
+              },
+              "examples": {
+                "Turn on a text reminder 1 hour before": {
+                  "value": {
+                    "text_reminder": {
+                      "enabled": true,
+                      "timings": [
+                        {
+                          "interval": 1,
+                          "unit": "hours"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "Restore the default email reminder subject": {
+                  "value": {
+                    "email_reminder": {
+                      "subject": null
+                    }
+                  }
+                },
+                "Stop follow-up emails": {
+                  "value": {
+                    "email_follow_up": {
+                      "enabled": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateEventTypeNotificationSettings200Response"
+                },
+                "examples": {
+                  "Turn on a text reminder 1 hour before": {
+                    "value": {
+                      "resource": {
+                        "event_type": "https://api.calendly.com/event_types/AAAAAAAAAAAAAAAA",
+                        "email_reminder": {
+                          "enabled": false,
+                          "subject": "Reminder: {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}}",
+                          "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThis is a friendly reminder that your {{event_name}} with {{my_name}} is at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E",
+                          "timings": [
+                            {
+                              "interval": 24,
+                              "unit": "hours"
+                            }
+                          ]
+                        },
+                        "text_reminder": {
+                          "enabled": true,
+                          "body": "Reminder: {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}}",
+                          "timings": [
+                            {
+                              "interval": 1,
+                              "unit": "hours"
+                            }
+                          ]
+                        },
+                        "email_follow_up": {
+                          "enabled": false,
+                          "subject": "Thank you for your time!",
+                          "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThank you for attending {{event_name}} at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003EPlease respond to this email with any feedback or additional requests.\u003C/p\u003E",
+                          "timings": [
+                            {
+                              "interval": 1,
+                              "unit": "hours"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/INVALID_ARGUMENT"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "Permission denied or insufficient scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedAndScopesForbiddenResponseError"
+                },
+                "examples": {
+                  "Caller does not have access": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource."
+                    }
+                  },
+                  "Caller has insufficient scope": {
+                    "value": {
+                      "title": "Insufficient scope",
+                      "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                      "required_scopes": [
+                        "availability:read",
+                        "availability:write",
+                        "event_guests:read",
+                        "event_types:write",
+                        "groups:read",
+                        "organizations:read",
+                        "routing_forms:read",
+                        "scheduled_events:read",
+                        "scheduled_events:write",
+                        "scheduling_links:write",
+                        "shares:write",
+                        "users:read",
+                        "webhooks:read",
+                        "webhooks:write"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "429": {
+            "$ref": "#/components/responses/RATE_LIMIT_EXCEEDED"
+          },
+          "500": {
+            "$ref": "#/components/responses/UNKNOWN"
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          },
+          {
+            "personal_access_token": []
+          }
+        ],
+        "x-fern-ignore": true
+      }
+    },
     "/user_holidays": {
       "get": {
         "tags": [
@@ -10909,7 +11302,6 @@
             "personal_access_token": []
           }
         ],
-        "x-fern-ignore": true,
         "x-zapier-exclude": true
       }
     },
@@ -15371,6 +15763,99 @@
           }
         }
       },
+      "EventTypeNotificationSettings": {
+        "title": "EventTypeNotificationSettings",
+        "required": [
+          "event_type",
+          "email_reminder",
+          "text_reminder",
+          "email_follow_up"
+        ],
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "description": "The URI of the Event Type that these settings belong to.",
+            "example": "https://api.calendly.com/event_types/AAAAAAAAAAAAAAAA",
+            "x-client-original-format": "uri"
+          },
+          "email_reminder": {
+            "$ref": "#/components/schemas/EventTypeNotificationSettingsEmailReminder"
+          },
+          "text_reminder": {
+            "$ref": "#/components/schemas/EventTypeNotificationSettingsTextReminder"
+          },
+          "email_follow_up": {
+            "$ref": "#/components/schemas/EventTypeNotificationSettingsEmailFollowUp"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The reminders and the follow-up email that Calendly sends to invitees of an Event Type.",
+        "x-fern-ignore": true
+      },
+      "EventTypeReminderTiming": {
+        "title": "EventTypeReminderTiming",
+        "required": [
+          "interval",
+          "unit"
+        ],
+        "type": "object",
+        "properties": {
+          "interval": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "How many \u0060unit\u0060s before the event starts. The minimum is 1.",
+            "example": 24
+          },
+          "unit": {
+            "$ref": "#/components/schemas/EventTypeReminderTimingUnit"
+          }
+        },
+        "additionalProperties": false,
+        "description": "When Calendly sends a reminder, before the event starts.",
+        "x-fern-ignore": true
+      },
+      "EventTypeFollowUpTiming": {
+        "title": "EventTypeFollowUpTiming",
+        "required": [
+          "interval",
+          "unit"
+        ],
+        "type": "object",
+        "properties": {
+          "interval": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "How many \u0060unit\u0060s after the event ends. The minimum is 0.",
+            "example": 1
+          },
+          "unit": {
+            "$ref": "#/components/schemas/EventTypeFollowUpTimingUnit"
+          }
+        },
+        "additionalProperties": false,
+        "description": "When Calendly sends the follow-up, after the event ends.",
+        "x-fern-ignore": true
+      },
+      "UpdateEventTypeNotificationSettingsRequest": {
+        "title": "UpdateEventTypeNotificationSettingsRequest",
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "email_reminder": {
+            "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequestEmailReminder"
+          },
+          "text_reminder": {
+            "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequestTextReminder"
+          },
+          "email_follow_up": {
+            "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequestEmailFollowUp"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The notification settings to change. Send at least one field. Each nested object that you send must include at least one property. Omitted fields, and omitted properties of a nested object, do not change. Other fields return 400 with the code \u0060unknown_field\u0060.",
+        "x-fern-ignore": true
+      },
       "Profile": {
         "title": "Profile",
         "required": [
@@ -17055,6 +17540,21 @@
         },
         "x-fern-ignore": true
       },
+      "EventTypeUnavailabilityReason": {
+        "title": "Event Type Unavailability Reason",
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Stable reason code for the unavailability. Known codes include:\n- \u0060CALENDAR\u0060: A connected calendar conflict makes this time unavailable.\n- \u0060NOCAL\u0060: No eligible connected calendar is available to evaluate this time.\n- \u0060DAYMAX\u0060: A daily booking limit prevents this time from being booked.\n- \u0060DURATION\u0060: The configured Event Type duration cannot fit within the\n  available window.\n- \u0060MONTHMAX\u0060: A monthly booking limit prevents this time from being booked.\n- \u0060RANGE\u0060: The time falls outside the Event Type\u0027s configured booking range.\n- \u0060TOOSOON\u0060: The time is inside the Event Type\u0027s minimum-notice window.\n- \u0060WEEKMAX\u0060: A weekly booking limit prevents this time from being booked.\n- \u0060EVENT\u0060: Another booking of this Event Type blocks this time.\n- \u0060GROUP\u0060: The group event has reached its attendee limit.\n- \u0060OVERLAP\u0060: Another Calendly event conflicts with this time.\n- \u0060HOLIDAY\u0060: An observed holiday makes this time unavailable.\n- \u0060USER_EVENT_LIMITS\u0060: A host-level meeting limit prevents this time from\n  being booked.\n- \u0060HOSTS\u0060: Host eligibility or host availability prevents this time from being\n  booked.\n- \u0060ROUNDROBIN\u0060: Round Robin assignment rules prevent an eligible host from\n  being selected for this time.\n- \u0060UNFAIR\u0060: Fairness or distribution rules prevent this host from being\n  selected for this time.\n- \u0060BUFFER\u0060: A configured buffer around another meeting prevents this time\n  from being booked.\n- \u0060PAST\u0060: The requested time is in the past.\n- \u0060RESERVED\u0060: A reserved time or hold prevents this time from being booked.",
+            "example": "CALENDAR"
+          }
+        },
+        "description": "A machine-readable reason that a candidate time slot is unavailable"
+      },
       "EventTypeAvailableTime": {
         "title": "Event Type Available Time",
         "required": [
@@ -17067,12 +17567,12 @@
         "properties": {
           "status": {
             "type": "string",
-            "description": "Indicates that the open time slot is \u0022available\u0022",
+            "description": "\u0060available\u0060 when invitees can book the slot. \u0060unavailable\u0060 when the slot\ncannot be booked. Responses that do not request unavailable slots contain\nonly \u0060available\u0060 entries.",
             "example": "available"
           },
           "invitees_remaining": {
             "type": "number",
-            "description": "Total remaining invitees for this available time. For Group Event Type, more than one invitee can book in this available time. For all other Event Types, only one invitee can book in this available time.",
+            "description": "Remaining invitees for this time slot when \u0060status\u0060 is \u0060available\u0060. For a Group\nEvent Type, more than one invitee can book in this available time. For all other\nEvent Types, only one invitee can book in this available time. This value does\nnot mean the slot can be booked. Use \u0060status\u0060 to determine whether invitees can\nbook the slot. When \u0060status\u0060 is \u0060unavailable\u0060, this value can be greater than\n\u00600\u0060.",
             "example": 2
           },
           "start_time": {
@@ -17083,12 +17583,19 @@
           },
           "scheduling_url": {
             "type": "string",
-            "description": "The URL of the user\u2019s scheduling site where invitees book this event type",
+            "description": "The URL of the user\u2019s scheduling site for this Event Type at this time. When\n\u0060status\u0060 is \u0060available\u0060, invitees can book through this URL. This URL does not\nmean the slot can be booked. Use \u0060status\u0060 to determine whether invitees can book\nthe slot. When \u0060status\u0060 is \u0060unavailable\u0060, the API still returns a URL.",
             "example": "https://calendly.com/acmesales/discovery-call/2020-01-02T20:00:00Z?month=2020-01\u0026date=2020-01-02",
             "x-client-original-format": "uri"
+          },
+          "unavailability_reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventTypeUnavailabilityReason"
+            },
+            "description": "Reasons the slot is unavailable. The API includes this field on\n\u0060unavailable\u0060 entries when it can determine at least one reason. The API\ncan omit the field or return an empty array when it cannot determine a\nreason. Reason order has no meaning."
           }
         },
-        "description": "An available meeting time slot for the given event type",
+        "description": "A candidate meeting time slot for the given Event Type",
         "example": {
           "status": "available",
           "invitees_remaining": 2,
@@ -20727,6 +21234,196 @@
           }
         }
       },
+      "EventTypeNotificationSettingsEmailReminder": {
+        "required": [
+          "enabled",
+          "subject",
+          "body",
+          "timings"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 if email reminders are enabled for this Event Type. The default is \u0060false\u0060. If your plan does not include email reminders, Calendly does not send them even when this value is \u0060true\u0060."
+          },
+          "subject": {
+            "type": "string",
+            "description": "The subject of the reminder email, in plain text. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060Reminder: {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}}\u0060. For an Event Type with a \u0060pooling_type\u0060, the default uses \u0060{{team_member_name}}\u0060 in place of \u0060{{my_name}}\u0060. If your plan does not include custom notification text, Calendly sends the default text."
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the reminder email, in HTML. Can contain template variables. The cancel and reschedule links and the cancellation policy appear below this text when the Event Type includes cancel and reschedule links. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThis is a friendly reminder that your {{event_name}} with {{my_name}} is at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E\u0060. For an Event Type with a \u0060pooling_type\u0060, the default uses \u0060{{team_member_name}}\u0060 in place of \u0060{{my_name}}\u0060. If your plan does not include custom notification text, Calendly sends the default text."
+          },
+          "timings": {
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventTypeReminderTiming"
+            },
+            "description": "When Calendly sends each reminder, before the event starts. 1 to 3 items. The default is 24 hours before. A reminder whose time has already passed when the invitee books is not sent."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The email that Calendly sends to each invitee before the event."
+      },
+      "EventTypeNotificationSettingsTextReminder": {
+        "required": [
+          "enabled",
+          "body",
+          "timings"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 if text reminders are enabled for this Event Type. The default is \u0060false\u0060. If your plan does not include text reminders, Calendly does not send them even when this value is \u0060true\u0060."
+          },
+          "body": {
+            "type": "string",
+            "description": "The text of the message, in plain text. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060Reminder: {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}}\u0060. For an Event Type with a \u0060pooling_type\u0060, the default uses \u0060{{team_member_name}}\u0060 in place of \u0060{{my_name}}\u0060. If your plan does not include text reminders, Calendly does not send it."
+          },
+          "timings": {
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventTypeReminderTiming"
+            },
+            "description": "When Calendly sends each text, before the event starts. 1 to 3 items. The default is 24 hours before. A text whose time has already passed when the invitee books is not sent."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The text message (SMS) that Calendly sends to the invitee before the event. Calendly sends it only if the invitee gives a phone number when they book (Invitee [\u0060text_reminder_number\u0060](/api-docs/calendly-api/scheduled-events/get-event-invitee)), and only if the organization allows text messages. See [Event Type notifications](/docs/api-guides/event-type-notifications)."
+      },
+      "EventTypeNotificationSettingsEmailFollowUp": {
+        "required": [
+          "enabled",
+          "subject",
+          "body",
+          "timings"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 if the follow-up email is enabled for this Event Type. The default is \u0060false\u0060. If your plan does not include email follow-ups, Calendly does not send it even when this value is \u0060true\u0060."
+          },
+          "subject": {
+            "type": "string",
+            "description": "The subject of the follow-up email, in plain text. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060Thank you for your time!\u0060. If your plan does not include custom notification text, Calendly sends the default text."
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the follow-up email, in HTML. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThank you for attending {{event_name}} at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003EPlease respond to this email with any feedback or additional requests.\u003C/p\u003E\u0060. If the body is the default and the Event Type sends emails from a no-reply address, Calendly leaves out the last paragraph. If your plan does not include custom notification text, Calendly sends the default text."
+          },
+          "timings": {
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventTypeFollowUpTiming"
+            },
+            "description": "When Calendly sends the follow-up, after the event ends. Exactly 1 item. The default is 1 hour after."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The email that Calendly sends to each invitee after the event."
+      },
+      "UpdateEventTypeNotificationSettingsRequestEmailReminder": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 to send email reminders for this Event Type. \u0060false\u0060 to stop them. \u0060null\u0060 is not allowed."
+          },
+          "subject": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The subject of the reminder email, in plain text. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The body of the reminder email, in HTML. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          },
+          "timings": {
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventTypeReminderTiming"
+            },
+            "description": "When Calendly sends each reminder, before the event starts. 1 to 3 items. Replaces the full list. Each item must be unique. The minimum \u0060interval\u0060 is 1. \u0060null\u0060 is not allowed."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The email that Calendly sends to each invitee before the event. Send at least one property. Send only the properties that you want to change."
+      },
+      "UpdateEventTypeNotificationSettingsRequestTextReminder": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 to send text reminders for this Event Type. \u0060false\u0060 to stop them. \u0060null\u0060 is not allowed."
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The text of the message, in plain text. Can contain template variables. The maximum is 180 characters. Each variable counts as its average length. Links through a URL shortener, and links to a domain that Calendly does not allow, return 400. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          },
+          "timings": {
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventTypeReminderTiming"
+            },
+            "description": "When Calendly sends each text, before the event starts. 1 to 3 items. Replaces the full list. Each item must be unique. The minimum \u0060interval\u0060 is 1. \u0060null\u0060 is not allowed."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The text message (SMS) that Calendly sends to the invitee before the event. Send at least one property. Send only the properties that you want to change."
+      },
+      "UpdateEventTypeNotificationSettingsRequestEmailFollowUp": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 to send a follow-up email for this Event Type. \u0060false\u0060 to stop it. \u0060null\u0060 is not allowed."
+          },
+          "subject": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The subject of the follow-up email, in plain text. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The body of the follow-up email, in HTML. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          },
+          "timings": {
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventTypeFollowUpTiming"
+            },
+            "description": "When Calendly sends the follow-up, after the event ends. Exactly 1 item. Replaces the current timing. The minimum \u0060interval\u0060 is 0. \u0060null\u0060 is not allowed."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The email that Calendly sends to each invitee after the event. Send at least one property. Send only the properties that you want to change."
+      },
       "EventType2InviteesCounter": {
         "required": [
           "total",
@@ -24031,7 +24728,7 @@
             "items": {
               "$ref": "#/components/schemas/EventTypeAvailableTime"
             },
-            "description": "The set of available times for the event type matching the criteria"
+            "description": "Candidate time slots for the Event Type in the requested range"
           }
         },
         "description": "Service Response"
@@ -24313,6 +25010,33 @@
         "properties": {
           "resource": {
             "$ref": "#/components/schemas/EventTypeAvailabilitySchedule"
+          }
+        }
+      },
+      "ListEventTypeNotificationSettings200Response": {
+        "required": [
+          "collection"
+        ],
+        "type": "object",
+        "properties": {
+          "collection": {
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventTypeNotificationSettings"
+            }
+          }
+        }
+      },
+      "UpdateEventTypeNotificationSettings200Response": {
+        "required": [
+          "resource"
+        ],
+        "type": "object",
+        "properties": {
+          "resource": {
+            "$ref": "#/components/schemas/EventTypeNotificationSettings"
           }
         }
       },
@@ -25998,6 +26722,62 @@
             {
               "value": "host",
               "name": "Host"
+            }
+          ]
+        }
+      },
+      "EventTypeReminderTimingUnit": {
+        "enum": [
+          "minutes",
+          "hours",
+          "days"
+        ],
+        "type": "string",
+        "description": "The unit of \u0060interval\u0060:\n- \u0060minutes\u0060\n- \u0060hours\u0060\n- \u0060days\u0060",
+        "example": "hours",
+        "x-ms-enum": {
+          "name": "EventTypeReminderTimingUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "minutes",
+              "name": "Minutes"
+            },
+            {
+              "value": "hours",
+              "name": "Hours"
+            },
+            {
+              "value": "days",
+              "name": "Days"
+            }
+          ]
+        }
+      },
+      "EventTypeFollowUpTimingUnit": {
+        "enum": [
+          "minutes",
+          "hours",
+          "days"
+        ],
+        "type": "string",
+        "description": "The unit of \u0060interval\u0060:\n- \u0060minutes\u0060\n- \u0060hours\u0060\n- \u0060days\u0060",
+        "example": "hours",
+        "x-ms-enum": {
+          "name": "EventTypeFollowUpTimingUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "minutes",
+              "name": "Minutes"
+            },
+            {
+              "value": "hours",
+              "name": "Hours"
+            },
+            {
+              "value": "days",
+              "name": "Days"
             }
           ]
         }
@@ -33298,6 +34078,15 @@
           "type": "string",
           "example": "https://api.calendly.com/users/AAAAAAAAAAAAAAAA",
           "x-client-original-format": "uri"
+        }
+      },
+      "IncludeUnavailable": {
+        "name": "include_unavailable",
+        "in": "query",
+        "description": "When \u0060true\u0060, the response includes unavailable candidate time slots for the\nrequested range. Each unavailable entry can include \u0060unavailability_reasons\u0060.\nDefaults to \u0060false\u0060. When you set this parameter to \u0060true\u0060, you must be an\norganization admin or the owner of the Event Type. If you are not, the API\nreturns \u0060403 Forbidden\u0060.",
+        "schema": {
+          "type": "boolean",
+          "default": false
         }
       }
     },
