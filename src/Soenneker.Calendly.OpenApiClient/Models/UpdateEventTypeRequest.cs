@@ -88,7 +88,7 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         /// <summary>The locale on the event type, used to determine the language of the event type&apos;s scheduling page</summary>
         public global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeRequestLocale? Locale { get => _explicitNullValueLocale; set { _explicitNullValueLocale = value; AdditionalData?.Remove("locale"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locale"); else _explicitNullProperties?.Remove("locale"); } }
         private global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeRequestLocale? _explicitNullValueLocale = default!;
-        /// <summary>Configuration information for each possible location for this Event Type</summary>
+        /// <summary>Configuration information for each possible location for this Event Type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Calendly.OpenApiClient.Models.LocationConfiguration>? Locations { get => _explicitNullValueLocations; set { _explicitNullValueLocations = value; AdditionalData?.Remove("locations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locations"); else _explicitNullProperties?.Remove("locations"); } }

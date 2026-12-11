@@ -80,7 +80,7 @@ namespace Soenneker.Calendly.OpenApiClient.Event_types
             return await RequestAdapter.SendAsync<global::Soenneker.Calendly.OpenApiClient.Models.ListEventTypes200Response>(requestInfo, global::Soenneker.Calendly.OpenApiClient.Models.ListEventTypes200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new Event Type**NOTE:*** Currently, this endpoint only supports one-on-one event types (kind: &quot;solo&quot;).&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:write`&lt;/Info&gt;
+        /// Creates an event type with one host.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:write`&lt;/Info&gt;
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Calendly.OpenApiClient.Models.CreateEventType201Response"/></returns>
         /// <param name="body">The request body</param>
@@ -136,7 +136,7 @@ namespace Soenneker.Calendly.OpenApiClient.Event_types
             return requestInfo;
         }
         /// <summary>
-        /// Create a new Event Type**NOTE:*** Currently, this endpoint only supports one-on-one event types (kind: &quot;solo&quot;).&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:write`&lt;/Info&gt;
+        /// Creates an event type with one host.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:write`&lt;/Info&gt;
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

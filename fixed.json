@@ -849,7 +849,7 @@
           "Event Types"
         ],
         "summary": "Create Event Type",
-        "description": "Create a new Event Type\n\n**NOTE:**\n* Currently, this endpoint only supports one-on-one event types (kind: \u0022solo\u0022).\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
+        "description": "Creates an event type with one host.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
         "operationId": "CreateEventType",
         "requestBody": {
           "content": {
@@ -1864,7 +1864,7 @@
           "Event Types"
         ],
         "summary": "Update Event Type",
-        "description": "Update an existing Event Type\n\n**NOTE:**\n* Currently, this endpoint only supports one-on-one event types (kind: \u0022solo\u0022).\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
+        "description": "Updates an event type. Changes only the fields that you send.\n\nWorks for event types with one host and for round robin, collective, and multi-pool event types. To change who hosts the event type, use Calendly.\n\nIf an admin locked a field on an admin-managed event type (\u0060admin_managed\u0060 is \u0060true\u0060), a change to that field returns 403. An admin can lock \u0060name\u0060, \u0060color\u0060, \u0060duration\u0060, \u0060duration_options\u0060, and \u0060description\u0060. An admin cannot lock \u0060active\u0060, \u0060locale\u0060, or \u0060locations\u0060. If you send a locked field with its current value, the request succeeds.\n\nThe request is all or nothing. If Calendly rejects one field, it saves no fields. A successful update sends the \u0060event_type.updated\u0060 webhook event.\n\n**Fields on round robin, collective, and multi-pool event types:**\n* You can change \u0060start_time_increment\u0060, \u0060before_buffer\u0060, and \u0060after_buffer\u0060, the same as on an event type with one host.\n* On a round robin event type, or a multi-pool event type with no collective pool, a request that includes \u0060locations\u0060 returns 400. These event types always use the location of each host. Change locations in Calendly. Collective event types do not return this error.\n* On a collective event type, a Zoom, GoTo Meeting, Microsoft Teams, or Webex location needs an organizer. The organizer is the host whose account creates the meeting. When you save, Calendly picks a host who has connected that account as the organizer. If no host has connected it, the request returns 400.\n* On a round robin event type, Calendly creates the meeting on the account of the assigned host.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
         "operationId": "UpdateEventType",
         "requestBody": {
           "content": {
@@ -1883,22 +1883,77 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/UpdateEventType200Response"
+                },
+                "examples": {
+                  "Round robin event type": {
+                    "value": {
+                      "resource": {
+                        "uri": "https://api.calendly.com/event_types/AAAAAAAAAAAAAAAA",
+                        "name": "Customer Demo",
+                        "active": true,
+                        "booking_method": "instant",
+                        "slug": "customer-demo",
+                        "scheduling_url": "https://calendly.com/acme-sales/customer-demo",
+                        "duration": 90,
+                        "duration_options": null,
+                        "start_time_increment": 30,
+                        "before_buffer": 0,
+                        "after_buffer": 15,
+                        "kind": "solo",
+                        "pooling_type": "round_robin",
+                        "type": "StandardEventType",
+                        "color": "#fff200",
+                        "created_at": "2019-01-02T03:04:05.678123Z",
+                        "updated_at": "2019-08-07T06:05:04.321123Z",
+                        "internal_note": null,
+                        "is_paid": false,
+                        "description_plain": "A product demo for new customers.",
+                        "description_html": "\u003Cp\u003EA product demo for new customers.\u003C/p\u003E",
+                        "profile": {
+                          "type": "Team",
+                          "name": "Acme Sales",
+                          "owner": "https://api.calendly.com/teams/AAAAAAAAAAAAAAAA"
+                        },
+                        "secret": false,
+                        "deleted_at": null,
+                        "admin_managed": false,
+                        "locations": [
+                          {
+                            "kind": "zoom_conference"
+                          }
+                        ],
+                        "position": 0,
+                        "custom_questions": [
+                          {
+                            "name": "Company Name",
+                            "type": "string",
+                            "position": 0,
+                            "enabled": true,
+                            "required": true,
+                            "answer_choices": [],
+                            "include_other": false
+                          }
+                        ],
+                        "locale": "en"
+                      }
+                    }
+                  }
                 }
               }
             }
           },
           "400": {
-            "$ref": "#/components/responses/INVALID_ARGUMENT"
+            "$ref": "#/components/responses/UPDATE_EVENT_TYPE_INVALID_ARGUMENT"
           },
           "401": {
             "$ref": "#/components/responses/UNAUTHENTICATED"
           },
           "403": {
-            "description": "Permission denied or insufficient scope",
+            "description": "Permission denied or insufficient scope.\n\n* \u0060field_locked\u0060: an admin locked the field on this admin-managed event type. The response has one entry in \u0060details\u0060 for each locked field that you tried to change.\n* \u0060feature_not_in_plan\u0060: the account plan does not include the feature that the event type needs, for example round robin, collective, multi-pool, team scheduling, or group event types.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PermissionDeniedAndScopesForbiddenResponseError"
+                  "$ref": "#/components/schemas/UpdateEventTypeAndScopesForbiddenResponseError"
                 },
                 "examples": {
                   "Caller does not have access": {
@@ -1907,25 +1962,85 @@
                       "message": "You do not have permission to access this resource."
                     }
                   },
+                  "Field is locked by an admin": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to change some fields on this event type.",
+                      "details": [
+                        {
+                          "parameter": "name",
+                          "message": "\u0060name\u0060 is locked by your admin. Remove \u0060name\u0060 from the request, or ask your admin to change it.",
+                          "code": "field_locked"
+                        }
+                      ]
+                    }
+                  },
+                  "Round robin event types are not in the plan": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource.",
+                      "details": [
+                        {
+                          "message": "Requires round robin event types on your plan.",
+                          "code": "feature_not_in_plan"
+                        }
+                      ]
+                    }
+                  },
+                  "Collective event types are not in the plan": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource.",
+                      "details": [
+                        {
+                          "message": "Requires collective event types on your plan.",
+                          "code": "feature_not_in_plan"
+                        }
+                      ]
+                    }
+                  },
+                  "Multi-pool event types are not in the plan": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource.",
+                      "details": [
+                        {
+                          "message": "Requires multi-pool event types on your plan.",
+                          "code": "feature_not_in_plan"
+                        }
+                      ]
+                    }
+                  },
+                  "Team scheduling is not in the plan": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource.",
+                      "details": [
+                        {
+                          "message": "Requires team scheduling on your plan.",
+                          "code": "feature_not_in_plan"
+                        }
+                      ]
+                    }
+                  },
+                  "Group event types are not in the plan": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource.",
+                      "details": [
+                        {
+                          "message": "Requires group event types on your plan.",
+                          "code": "feature_not_in_plan"
+                        }
+                      ]
+                    }
+                  },
                   "Caller has insufficient scope": {
                     "value": {
                       "title": "Insufficient scope",
                       "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
                       "required_scopes": [
-                        "availability:read",
-                        "availability:write",
-                        "event_guests:read",
-                        "event_types:write",
-                        "groups:read",
-                        "organizations:read",
-                        "routing_forms:read",
-                        "scheduled_events:read",
-                        "scheduled_events:write",
-                        "scheduling_links:write",
-                        "shares:write",
-                        "users:read",
-                        "webhooks:read",
-                        "webhooks:write"
+                        "event_types:write"
                       ]
                     }
                   }
@@ -21026,6 +21141,44 @@
           }
         }
       },
+      "UpdateEventTypeInvalidArgumentResponse": {
+        "required": [
+          "title",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/InvalidArgumentTitle"
+          },
+          "message": {
+            "$ref": "#/components/schemas/TheSuppliedParametersAreInvalidMessage"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorResponseDetailsItem"
+            }
+          }
+        }
+      },
+      "UpdateEventTypeAndScopesForbiddenResponse": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateEventTypeAndScopesForbiddenResponseOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/InsufficientScopeError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "title",
+          "mapping": {
+            "Permission Denied": "#/components/schemas/UpdateEventTypeAndScopesForbiddenResponseOneOf1",
+            "Insufficient scope": "#/components/schemas/InsufficientScopeError"
+          }
+        }
+      },
       "WebhookPayloadPayload": {
         "oneOf": [
           {
@@ -23280,7 +23433,7 @@
             "items": {
               "$ref": "#/components/schemas/LocationConfiguration"
             },
-            "description": "Configuration information for each possible location for this Event Type"
+            "description": "Configuration information for each possible location for this Event Type."
           }
         }
       },
@@ -25257,6 +25410,27 @@
           },
           "message": {
             "$ref": "#/components/schemas/PermissionDeniedAndScopesForbiddenResponseOneOf1Message"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorResponseDetailsItem"
+            }
+          }
+        }
+      },
+      "UpdateEventTypeAndScopesForbiddenResponseOneOf1": {
+        "required": [
+          "title",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/PermissionDeniedTitle"
+          },
+          "message": {
+            "$ref": "#/components/schemas/UpdateEventTypeAndScopesForbiddenResponseOneOf1Message"
           },
           "details": {
             "type": "array",
@@ -30128,6 +30302,27 @@
           ]
         }
       },
+      "UpdateEventTypeAndScopesForbiddenResponseOneOf1Message": {
+        "enum": [
+          "You do not have permission to access this resource.",
+          "You do not have permission to change some fields on this event type."
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UpdateEventTypeAndScopesForbiddenResponseOneOf1Message",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "You do not have permission to access this resource.",
+              "name": "YouDoNotHavePermissionToAccessThisResource"
+            },
+            {
+              "value": "You do not have permission to change some fields on this event type.",
+              "name": "YouDoNotHavePermissionToChangeSomeFieldsOnThisEventType"
+            }
+          ]
+        }
+      },
       "CreateShareRequestLocationConfigurationsItemKind": {
         "enum": [
           "physical",
@@ -31173,6 +31368,78 @@
         ],
         "x-client-original-error-schema": {
           "$ref": "#/components/schemas/PostInviteesAndScopesForbiddenResponse"
+        }
+      },
+      "UpdateEventTypeAndScopesForbiddenResponseError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "enum": [
+              "Permission Denied",
+              "Insufficient scope"
+            ],
+            "x-ms-enum": {
+              "name": "Title",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "Permission Denied",
+                  "name": "PermissionDenied"
+                },
+                {
+                  "value": "Insufficient scope",
+                  "name": "InsufficientScope"
+                }
+              ]
+            }
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "You do not have permission to access this resource.",
+              "You do not have permission to change some fields on this event type.",
+              "This operation requires the scopes listed in the \u0027required_scopes\u0027 array."
+            ],
+            "x-ms-enum": {
+              "name": "Message",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "You do not have permission to access this resource.",
+                  "name": "YouDoNotHavePermissionToAccessThisResource"
+                },
+                {
+                  "value": "You do not have permission to change some fields on this event type.",
+                  "name": "YouDoNotHavePermissionToChangeSomeFieldsOnThisEventType"
+                },
+                {
+                  "value": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                  "name": "ThisOperationRequiresTheScopesListedInTheApostropheRequiredScopesApostropheArrayDot"
+                }
+              ]
+            }
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorResponseDetailsItem"
+            }
+          },
+          "required_scopes": {
+            "type": "array",
+            "items": {
+              "pattern": "^[a-z_]\u002B:(read|write)$",
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "message",
+          "title"
+        ],
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/UpdateEventTypeAndScopesForbiddenResponse"
         }
       },
       "OrganizationInvitationCreateAndScopesForbiddenResponseError": {
@@ -34047,6 +34314,181 @@
             }
           }
         }
+      },
+      "UPDATE_EVENT_TYPE_INVALID_ARGUMENT": {
+        "description": "Request is not valid. Each entry in \u0060details\u0060 has a \u0060message\u0060. If the problem is with one field, \u0060parameter\u0060 names the field. Only the codes below include a \u0060code\u0060. An ordinary validation error has \u0060parameter\u0060 and \u0060message\u0060 only.\n\n* \u0060field_fixed_after_booking\u0060: \u0060duration\u0060 or \u0060locale\u0060 cannot change on a group event type (\u0060kind\u0060 is \u0060group\u0060) that has scheduled events.\n* \u0060unsupported_event_type\u0060: the event type is a one-off meeting with more than one host.\n* \u0060no_eligible_organizer\u0060: on a collective event type, no host has connected the conferencing account that a location in \u0060locations\u0060 needs.\n* \u0060host_locations_in_use\u0060: you sent \u0060locations\u0060, and the event type is round robin, or multi-pool with no collective pool. These event types always use the location of each host. Collective event types never return this code.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateEventTypeInvalidArgumentResponse"
+            },
+            "examples": {
+              "Value out of range": {
+                "value": {
+                  "title": "Invalid Argument",
+                  "message": "The supplied parameters are invalid.",
+                  "details": [
+                    {
+                      "parameter": "duration",
+                      "message": "must be greater than or equal to 1"
+                    }
+                  ]
+                }
+              },
+              "Field cannot change after booking": {
+                "value": {
+                  "title": "Invalid Argument",
+                  "message": "The supplied parameters are invalid.",
+                  "details": [
+                    {
+                      "parameter": "duration",
+                      "message": "\u0060duration\u0060 cannot change on a group event type that has scheduled events. Create a new event type instead.",
+                      "code": "field_fixed_after_booking"
+                    }
+                  ]
+                }
+              },
+              "Unsupported event type": {
+                "value": {
+                  "title": "Invalid Argument",
+                  "message": "The supplied parameters are invalid.",
+                  "details": [
+                    {
+                      "message": "One-off meetings with more than one host cannot be updated with this endpoint.",
+                      "code": "unsupported_event_type"
+                    }
+                  ]
+                }
+              },
+              "No eligible organizer": {
+                "value": {
+                  "title": "Invalid Argument",
+                  "message": "The supplied parameters are invalid.",
+                  "details": [
+                    {
+                      "parameter": "locations",
+                      "message": "No host on this collective event type has connected \u0060zoom_conference\u0060. Connect it for at least one host, or choose another location.",
+                      "code": "no_eligible_organizer"
+                    }
+                  ]
+                }
+              },
+              "Host locations in use": {
+                "value": {
+                  "title": "Invalid Argument",
+                  "message": "The supplied parameters are invalid.",
+                  "details": [
+                    {
+                      "parameter": "locations",
+                      "message": "Hosts on this event type have their own locations. Change locations in Calendly.",
+                      "code": "host_locations_in_use"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "UPDATE_EVENT_TYPE_AND_SCOPES_FORBIDDEN": {
+        "description": "Permission denied or insufficient scope.\n\n* \u0060field_locked\u0060: an admin locked the field on this admin-managed event type. The response has one entry in \u0060details\u0060 for each locked field that you tried to change.\n* \u0060feature_not_in_plan\u0060: the account plan does not include the feature that the event type needs, for example round robin, collective, multi-pool, team scheduling, or group event types.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateEventTypeAndScopesForbiddenResponse"
+            },
+            "examples": {
+              "Caller does not have access": {
+                "value": {
+                  "title": "Permission Denied",
+                  "message": "You do not have permission to access this resource."
+                }
+              },
+              "Field is locked by an admin": {
+                "value": {
+                  "title": "Permission Denied",
+                  "message": "You do not have permission to change some fields on this event type.",
+                  "details": [
+                    {
+                      "parameter": "name",
+                      "message": "\u0060name\u0060 is locked by your admin. Remove \u0060name\u0060 from the request, or ask your admin to change it.",
+                      "code": "field_locked"
+                    }
+                  ]
+                }
+              },
+              "Round robin event types are not in the plan": {
+                "value": {
+                  "title": "Permission Denied",
+                  "message": "You do not have permission to access this resource.",
+                  "details": [
+                    {
+                      "message": "Requires round robin event types on your plan.",
+                      "code": "feature_not_in_plan"
+                    }
+                  ]
+                }
+              },
+              "Collective event types are not in the plan": {
+                "value": {
+                  "title": "Permission Denied",
+                  "message": "You do not have permission to access this resource.",
+                  "details": [
+                    {
+                      "message": "Requires collective event types on your plan.",
+                      "code": "feature_not_in_plan"
+                    }
+                  ]
+                }
+              },
+              "Multi-pool event types are not in the plan": {
+                "value": {
+                  "title": "Permission Denied",
+                  "message": "You do not have permission to access this resource.",
+                  "details": [
+                    {
+                      "message": "Requires multi-pool event types on your plan.",
+                      "code": "feature_not_in_plan"
+                    }
+                  ]
+                }
+              },
+              "Team scheduling is not in the plan": {
+                "value": {
+                  "title": "Permission Denied",
+                  "message": "You do not have permission to access this resource.",
+                  "details": [
+                    {
+                      "message": "Requires team scheduling on your plan.",
+                      "code": "feature_not_in_plan"
+                    }
+                  ]
+                }
+              },
+              "Group event types are not in the plan": {
+                "value": {
+                  "title": "Permission Denied",
+                  "message": "You do not have permission to access this resource.",
+                  "details": [
+                    {
+                      "message": "Requires group event types on your plan.",
+                      "code": "feature_not_in_plan"
+                    }
+                  ]
+                }
+              },
+              "Caller has insufficient scope": {
+                "value": {
+                  "title": "Insufficient scope",
+                  "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                  "required_scopes": [
+                    "event_types:write"
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "parameters": {
@@ -34875,6 +35317,28 @@
         }
       }
     },
+    "UpdateEventTypeInvalidArgumentResponseAllOf2": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/components/schemas/InvalidArgumentTitle"
+        },
+        "message": {
+          "$ref": "#/components/schemas/TheSuppliedParametersAreInvalidMessage"
+        }
+      }
+    },
+    "UpdateEventTypeAndScopesForbiddenResponseOneOf1AllOf2": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/components/schemas/PermissionDeniedTitle"
+        },
+        "message": {
+          "$ref": "#/components/schemas/UpdateEventTypeAndScopesForbiddenResponseOneOf1AllOf2Message"
+        }
+      }
+    },
     "EntryDetails": {
       "type": "object"
     },
@@ -35119,6 +35583,27 @@
           {
             "value": "The All Contacts View can\u0027t be renamed.",
             "name": "TheAllContactsViewCanApostropheTBeRenamedDot"
+          }
+        ]
+      }
+    },
+    "UpdateEventTypeAndScopesForbiddenResponseOneOf1AllOf2Message": {
+      "enum": [
+        "You do not have permission to access this resource.",
+        "You do not have permission to change some fields on this event type."
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "UpdateEventTypeAndScopesForbiddenResponseOneOf1AllOf2Message",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "You do not have permission to access this resource.",
+            "name": "YouDoNotHavePermissionToAccessThisResource"
+          },
+          {
+            "value": "You do not have permission to change some fields on this event type.",
+            "name": "YouDoNotHavePermissionToChangeSomeFieldsOnThisEventType"
           }
         ]
       }

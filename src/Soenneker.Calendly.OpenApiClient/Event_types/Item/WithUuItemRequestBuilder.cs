@@ -67,15 +67,15 @@ namespace Soenneker.Calendly.OpenApiClient.Event_types.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Calendly.OpenApiClient.Models.GetEventType200Response>(requestInfo, global::Soenneker.Calendly.OpenApiClient.Models.GetEventType200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an existing Event Type**NOTE:*** Currently, this endpoint only supports one-on-one event types (kind: &quot;solo&quot;).&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:write`&lt;/Info&gt;
+        /// Updates an event type. Changes only the fields that you send.Works for event types with one host and for round robin, collective, and multi-pool event types. To change who hosts the event type, use Calendly.If an admin locked a field on an admin-managed event type (`admin_managed` is `true`), a change to that field returns 403. An admin can lock `name`, `color`, `duration`, `duration_options`, and `description`. An admin cannot lock `active`, `locale`, or `locations`. If you send a locked field with its current value, the request succeeds.The request is all or nothing. If Calendly rejects one field, it saves no fields. A successful update sends the `event_type.updated` webhook event.**Fields on round robin, collective, and multi-pool event types:*** You can change `start_time_increment`, `before_buffer`, and `after_buffer`, the same as on an event type with one host.* On a round robin event type, or a multi-pool event type with no collective pool, a request that includes `locations` returns 400. These event types always use the location of each host. Change locations in Calendly. Collective event types do not return this error.* On a collective event type, a Zoom, GoTo Meeting, Microsoft Teams, or Webex location needs an organizer. The organizer is the host whose account creates the meeting. When you save, Calendly picks a host who has connected that account as the organizer. If no host has connected it, the request returns 400.* On a round robin event type, Calendly creates the meeting on the account of the assigned host.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:write`&lt;/Info&gt;
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventType200Response"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.InvalidArgumentResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeInvalidArgumentResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.UnauthenticatedResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.PermissionDeniedAndScopesForbiddenResponseError">When receiving a 403 status code</exception>
+        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeAndScopesForbiddenResponseError">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.NotFoundResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.RateLimitExceededResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.UnknownResponse">When receiving a 500 status code</exception>
@@ -92,9 +92,9 @@ namespace Soenneker.Calendly.OpenApiClient.Event_types.Item
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::Soenneker.Calendly.OpenApiClient.Models.InvalidArgumentResponse.CreateFromDiscriminatorValue },
+                { "400", global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeInvalidArgumentResponse.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Calendly.OpenApiClient.Models.UnauthenticatedResponse.CreateFromDiscriminatorValue },
-                { "403", global::Soenneker.Calendly.OpenApiClient.Models.PermissionDeniedAndScopesForbiddenResponseError.CreateFromDiscriminatorValue },
+                { "403", global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeAndScopesForbiddenResponseError.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Calendly.OpenApiClient.Models.NotFoundResponse.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.Calendly.OpenApiClient.Models.RateLimitExceededResponse.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Calendly.OpenApiClient.Models.UnknownResponse.CreateFromDiscriminatorValue },
@@ -123,7 +123,7 @@ namespace Soenneker.Calendly.OpenApiClient.Event_types.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update an existing Event Type**NOTE:*** Currently, this endpoint only supports one-on-one event types (kind: &quot;solo&quot;).&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:write`&lt;/Info&gt;
+        /// Updates an event type. Changes only the fields that you send.Works for event types with one host and for round robin, collective, and multi-pool event types. To change who hosts the event type, use Calendly.If an admin locked a field on an admin-managed event type (`admin_managed` is `true`), a change to that field returns 403. An admin can lock `name`, `color`, `duration`, `duration_options`, and `description`. An admin cannot lock `active`, `locale`, or `locations`. If you send a locked field with its current value, the request succeeds.The request is all or nothing. If Calendly rejects one field, it saves no fields. A successful update sends the `event_type.updated` webhook event.**Fields on round robin, collective, and multi-pool event types:*** You can change `start_time_increment`, `before_buffer`, and `after_buffer`, the same as on an event type with one host.* On a round robin event type, or a multi-pool event type with no collective pool, a request that includes `locations` returns 400. These event types always use the location of each host. Change locations in Calendly. Collective event types do not return this error.* On a collective event type, a Zoom, GoTo Meeting, Microsoft Teams, or Webex location needs an organizer. The organizer is the host whose account creates the meeting. When you save, Calendly picks a host who has connected that account as the organizer. If no host has connected it, the request returns 400.* On a round robin event type, Calendly creates the meeting on the account of the assigned host.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `event_types:write`&lt;/Info&gt;
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
