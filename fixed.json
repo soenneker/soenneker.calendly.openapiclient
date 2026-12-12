@@ -10799,7 +10799,7 @@
           "Event Types"
         ],
         "summary": "List Event Type Notification Settings",
-        "description": "Returns a list of Event Type notification settings. The list holds one item for the Event Type in \u0060event_type\u0060. The item shows the email reminder, the text reminder, and the follow-up email that Calendly sends to invitees of the Event Type.\n\nThe collection always holds exactly one item and is not paginated.\n\nThe authenticated user must be able to view the Event Type. This is the same check as \u0060GET /event_types/{uuid}\u0060. Otherwise, the request returns 403.\n\nAn Event Type that has never been customized returns the defaults. The reminders and the follow-up are off (\u0060enabled\u0060 is \u0060false\u0060). The response still includes default \u0060timings\u0060: 24 hours before the event for reminders, and 1 hour after the event for the follow-up. Calendly uses those timings only when the notification is on. The text is the default text in the Event Type\u0027s \u0060locale\u0060. For more detail, see [Default settings](/docs/api-guides/event-type-notifications#default-settings).\n\nThe response shows the saved settings. A setting saved before a plan change stays in place, but Calendly may not use it. Each affected field tells you what Calendly does.\n\nTo learn how these settings differ from Workflows, and which template variables each field accepts, see [Event Type notifications](/docs/api-guides/event-type-notifications).\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:read\u0060\n\u003C/Info\u003E",
+        "description": "Returns a list of Event Type notification settings. The list holds one item for the Event Type in \u0060event_type\u0060. The item shows the notifications that Calendly sends to invitees of the Event Type: the email reminder, the text reminder, the follow-up email, the confirmation type, the confirmation email, the calendar invitation, and the cancellation email.\n\nThe collection always holds exactly one item and is not paginated.\n\nThe authenticated user must be able to view the Event Type. This is the same check as \u0060GET /event_types/{uuid}\u0060. Otherwise, the request returns 403.\n\nAn Event Type that has never been customized returns the defaults. The reminders and the follow-up are off (\u0060enabled\u0060 is \u0060false\u0060). The response still includes default \u0060timings\u0060: 24 hours before the event for reminders, and 1 hour after the event for the follow-up. Calendly uses those timings only when the notification is on. \u0060confirmation_type\u0060 is \u0060email\u0060. The text is the default text in the Event Type\u0027s \u0060locale\u0060. For more detail, see [Default settings](/docs/api-guides/event-type-notifications#default-settings).\n\nThe response shows the saved settings. A setting saved before a plan change stays in place, but Calendly may not use it. Each affected field tells you what Calendly does.\n\nTo learn how these settings differ from Workflows, and which template variables each field accepts, see [Event Type notifications](/docs/api-guides/event-type-notifications).\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:read\u0060\n\u003C/Info\u003E",
         "operationId": "ListEventTypeNotificationSettings",
         "parameters": [
           {
@@ -10859,6 +10859,19 @@
                                 "unit": "hours"
                               }
                             ]
+                          },
+                          "confirmation_type": "email",
+                          "confirmation_email": {
+                            "subject": "Confirmed: {{event_name}} with {{my_name}} on {{event_date}}",
+                            "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} is scheduled.\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E"
+                          },
+                          "calendar_invitation": {
+                            "subject": "{{invitee_full_name}} and {{my_name}}",
+                            "body": "\u003Cp\u003E\u003Cb\u003EEvent Name\u003C/b\u003E\u003Cbr\u003E {{event_name}}\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E"
+                          },
+                          "cancellation_email": {
+                            "subject": "Canceled: {{event_name}} with {{my_name}} on {{event_date}}",
+                            "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} has been canceled.\u003C/p\u003E"
                           }
                         }
                       ]
@@ -10904,6 +10917,19 @@
                                 "unit": "days"
                               }
                             ]
+                          },
+                          "confirmation_type": "calendar_invitation",
+                          "confirmation_email": {
+                            "subject": "Confirmed: {{event_name}} with {{my_name}} on {{event_date}}",
+                            "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} is scheduled.\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E"
+                          },
+                          "calendar_invitation": {
+                            "subject": "{{event_name}} with {{my_name}}",
+                            "body": "\u003Cp\u003ELooking forward to our call, {{invitee_first_name}}.\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E"
+                          },
+                          "cancellation_email": {
+                            "subject": "Canceled: {{event_name}} with {{my_name}} on {{event_date}}",
+                            "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} has been canceled.\u003C/p\u003E"
                           }
                         }
                       ]
@@ -10984,7 +11010,7 @@
           "Event Types"
         ],
         "summary": "Update Event Type Notification Settings",
-        "description": "Updates the notification settings of an Event Type. Changes only the fields that you send.\n\nSend at least one field. You can change \u0060email_reminder\u0060, \u0060text_reminder\u0060, and \u0060email_follow_up\u0060. Each nested object that you send must include at least one property. Other fields return 400 with the code \u0060unknown_field\u0060. Omitted fields, and omitted properties of a nested object, do not change. For example, \u0060{\u0022email_reminder\u0022: {\u0022enabled\u0022: true}}\u0060 turns on email reminders and keeps their text and timings.\n\n\u0060null\u0060 for a \u0060subject\u0060 or \u0060body\u0060 restores the default text. \u0060\u0022\u0022\u0060 is not allowed for \u0060subject\u0060 or \u0060body\u0060. \u0060null\u0060 is not allowed for \u0060enabled\u0060 or \u0060timings\u0060.\n\n\u0060timings\u0060 replaces the full list. To add a reminder, get the current timings and send the full list. Each timing must be unique. The API sorts the timings latest first.\n\nEach of these errors returns 400, with a \u0060details\u0060 entry that names the field:\n- More than 3 timings for a reminder, or more than 1 for the follow-up (\u0060too_many_timings\u0060).\n- The same timing two or more times (\u0060duplicate_timing\u0060).\n- An \u0060interval\u0060 that is not a whole number or that is below the minimum, or a \u0060unit\u0060 that is not \u0060minutes\u0060, \u0060hours\u0060, or \u0060days\u0060 (\u0060invalid_timing\u0060).\n- An unknown template variable (\u0060invalid_template_variable\u0060). The error message lists the variables that the field accepts.\n- Invalid template syntax (\u0060invalid_template_syntax\u0060).\n- A \u0060text_reminder.body\u0060 longer than 180 characters (\u0060text_reminder_too_long\u0060). Each variable counts as its average length.\n- A link in a \u0060subject\u0060 or \u0060body\u0060 that the Calendly link safety check blocks (\u0060link_not_allowed\u0060).\n- A link in \u0060text_reminder.body\u0060 through a URL shortener, or to a domain that Calendly does not allow (\u0060link_not_allowed\u0060).\n\nThe authenticated user must be able to edit the Event Type. This is the same check as when the user edits the Event Type in Calendly. An organization admin can edit the Event Types of other members where Calendly allows it. Otherwise, the request returns 403.\n\nIf the user can edit the Event Type, but the account plan does not include the feature that the Event Type needs, the request returns 403 with the code \u0060feature_not_in_plan\u0060. Examples are round robin, collective, multi-pool, team scheduling, or group Event Types. This \u0060details\u0060 entry does not name a field.\n\nThese conditions also return 403, with a \u0060details\u0060 entry that names the field:\n- An admin locked the notifications of a managed Event Type (\u0060field_locked\u0060). Each field that you send has its own \u0060details\u0060 entry, even when you send the current values.\n- The plan of the organization owner does not include a feature that the change needs (\u0060feature_not_in_plan\u0060).\n  - Turning on email reminders that are off needs email reminders.\n  - Turning on text reminders that are off needs text reminders.\n  - Turning on follow-up emails that are off needs email follow-ups.\n  - A \u0060subject\u0060 or \u0060body\u0060 that is different from both the saved text and the default text needs custom notification text. For \u0060text_reminder.body\u0060, it needs text reminders.\n  - Turning a notification off, sending the current values, restoring the default text, and changing timings do not need a notification feature.\n- The organization does not allow text messages, and you send \u0060text_reminder.enabled: true\u0060 (\u0060text_messages_disabled\u0060). This applies even when text reminders are already on.\n- Calendly does not let the user customize notifications at this time, and a \u0060subject\u0060 or \u0060body\u0060 is different from both the saved text and the default text (\u0060notification_customization_restricted\u0060). Turning a notification on or off is not a customization.\n\nCalendly sets the reminder times when an invitee books. Turning on a reminder or changing its timings applies to new bookings only. Turning off a reminder also stops the reminders that are already scheduled for existing bookings.\n\nIf the request passes the checks above, sending the current values succeeds and returns the current settings. The Event Type and its other settings do not change. This endpoint does not fire the \u0060event_type.updated\u0060 webhook event.\n\nTo learn how these settings differ from Workflows, and which template variables each field accepts, see [Event Type notifications](/docs/api-guides/event-type-notifications).\n\nEach feature below applies only to the matching change under \u0060feature_not_in_plan\u0060 above.\n\n**Note:** Requires custom notification text on your plan.\n\n**Note:** Requires email reminders on your plan.\n\n**Note:** Requires text reminders on your plan.\n\n**Note:** Requires email follow-ups on your plan.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
+        "description": "Updates the notification settings of an Event Type. Changes only the fields that you send.\n\nSend at least one field. You can change \u0060email_reminder\u0060, \u0060text_reminder\u0060, \u0060email_follow_up\u0060, \u0060confirmation_type\u0060, \u0060confirmation_email\u0060, \u0060calendar_invitation\u0060, and \u0060cancellation_email\u0060. Each nested object that you send must include at least one property. Other fields return 400 with the code \u0060unknown_field\u0060. Omitted fields, and omitted properties of a nested object, do not change. For example, \u0060{\u0022email_reminder\u0022: {\u0022enabled\u0022: true}}\u0060 turns on email reminders and keeps their text and timings.\n\n\u0060null\u0060 for a \u0060subject\u0060 or \u0060body\u0060 restores the default text. \u0060\u0022\u0022\u0060 is not allowed for \u0060subject\u0060 or \u0060body\u0060. \u0060null\u0060 is not allowed for \u0060enabled\u0060, \u0060timings\u0060, or \u0060confirmation_type\u0060.\n\n\u0060confirmation_type\u0060 is \u0060email\u0060 or \u0060calendar_invitation\u0060. Group Event Types support only \u0060email\u0060. If the booked host has no connected calendar that can send invitations, Calendly sends \u0060confirmation_email\u0060 in place of \u0060calendar_invitation\u0060. The saved value stays \u0060calendar_invitation\u0060.\n\n\u0060confirmation_email\u0060, \u0060calendar_invitation\u0060, and \u0060cancellation_email\u0060 are always on. They have only \u0060subject\u0060 and \u0060body\u0060. \u0060enabled\u0060 or \u0060timings\u0060 in these objects returns 400 with the code \u0060unknown_field\u0060.\n\n\u0060timings\u0060 replaces the full list. To add a reminder, get the current timings and send the full list. Each timing must be unique. The API sorts the timings latest first.\n\nEach of these errors returns 400, with a \u0060details\u0060 entry that names the field:\n- More than 3 timings for a reminder, or more than 1 for the follow-up (\u0060too_many_timings\u0060).\n- The same timing two or more times (\u0060duplicate_timing\u0060).\n- An \u0060interval\u0060 that is not a whole number or that is below the minimum, or a \u0060unit\u0060 that is not \u0060minutes\u0060, \u0060hours\u0060, or \u0060days\u0060 (\u0060invalid_timing\u0060).\n- An unknown template variable (\u0060invalid_template_variable\u0060). The error message lists the variables that the field accepts.\n- Invalid template syntax (\u0060invalid_template_syntax\u0060).\n- A \u0060text_reminder.body\u0060 longer than 180 characters (\u0060text_reminder_too_long\u0060). Each variable counts as its average length.\n- A link in a \u0060subject\u0060 or \u0060body\u0060 that the Calendly link safety check blocks (\u0060link_not_allowed\u0060).\n- A link in \u0060text_reminder.body\u0060 through a URL shortener, or to a domain that Calendly does not allow (\u0060link_not_allowed\u0060).\n- \u0060confirmation_type: calendar_invitation\u0060 for a group Event Type (\u0060not_supported_for_event_type\u0060).\n\nThe authenticated user must be able to edit the Event Type. This is the same check as when the user edits the Event Type in Calendly. An organization admin can edit the Event Types of other members where Calendly allows it. Otherwise, the request returns 403.\n\nIf the user can edit the Event Type, but the account plan does not include the feature that the Event Type needs, the request returns 403 with the code \u0060feature_not_in_plan\u0060. Examples are round robin, collective, multi-pool, team scheduling, or group Event Types. This \u0060details\u0060 entry does not name a field.\n\nThese conditions also return 403, with a \u0060details\u0060 entry that names the field:\n- An admin locked the notifications of a managed Event Type (\u0060field_locked\u0060). Each field that you send has its own \u0060details\u0060 entry, even when you send the current values.\n- The plan of the organization owner does not include a feature that the change needs (\u0060feature_not_in_plan\u0060).\n  - Turning on email reminders that are off needs email reminders.\n  - Turning on text reminders that are off needs text reminders.\n  - Turning on follow-up emails that are off needs email follow-ups.\n  - A \u0060subject\u0060 or \u0060body\u0060 that is different from both the saved text and the default text needs custom notification text. For \u0060text_reminder.body\u0060, it needs text reminders.\n  - Turning a notification off, sending the current values, restoring the default text, changing timings, and changing \u0060confirmation_type\u0060 do not need a notification feature.\n- The organization does not allow text messages, and you send \u0060text_reminder.enabled: true\u0060 (\u0060text_messages_disabled\u0060). This applies even when text reminders are already on.\n- Calendly does not let the user customize notifications at this time, and a \u0060subject\u0060 or \u0060body\u0060 is different from both the saved text and the default text (\u0060notification_customization_restricted\u0060). Turning a notification on or off is not a customization.\n\nCalendly sets the reminder times when an invitee books. Turning on a reminder or changing its timings applies to new bookings only. Turning off a reminder also stops the reminders that are already scheduled for existing bookings.\n\nChanges to \u0060confirmation_type\u0060, \u0060confirmation_email\u0060, and \u0060calendar_invitation\u0060 apply to new bookings only. Changes to \u0060cancellation_email\u0060 apply to cancellations after the change.\n\nIf the request passes the checks above, sending the current values succeeds and returns the current settings. The Event Type and its other settings do not change. This endpoint does not fire the \u0060event_type.updated\u0060 webhook event.\n\nTo learn how these settings differ from Workflows, and which template variables each field accepts, see [Event Type notifications](/docs/api-guides/event-type-notifications).\n\nEach feature below applies only to the matching change under \u0060feature_not_in_plan\u0060 above.\n\n**Note:** Requires custom notification text on your plan.\n\n**Note:** Requires email reminders on your plan.\n\n**Note:** Requires text reminders on your plan.\n\n**Note:** Requires email follow-ups on your plan.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
         "operationId": "UpdateEventTypeNotificationSettings",
         "parameters": [
           {
@@ -11030,6 +11056,14 @@
                   "value": {
                     "email_follow_up": {
                       "enabled": false
+                    }
+                  }
+                },
+                "Send calendar invitations with custom text": {
+                  "value": {
+                    "confirmation_type": "calendar_invitation",
+                    "calendar_invitation": {
+                      "body": "\u003Cp\u003ELooking forward to our call, {{invitee_first_name}}.\u003C/p\u003E"
                     }
                   }
                 }
@@ -11082,6 +11116,19 @@
                               "unit": "hours"
                             }
                           ]
+                        },
+                        "confirmation_type": "email",
+                        "confirmation_email": {
+                          "subject": "Confirmed: {{event_name}} with {{my_name}} on {{event_date}}",
+                          "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} is scheduled.\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E"
+                        },
+                        "calendar_invitation": {
+                          "subject": "{{invitee_full_name}} and {{my_name}}",
+                          "body": "\u003Cp\u003E\u003Cb\u003EEvent Name\u003C/b\u003E\u003Cbr\u003E {{event_name}}\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E"
+                        },
+                        "cancellation_email": {
+                          "subject": "Canceled: {{event_name}} with {{my_name}} on {{event_date}}",
+                          "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} has been canceled.\u003C/p\u003E"
                         }
                       }
                     }
@@ -15884,7 +15931,11 @@
           "event_type",
           "email_reminder",
           "text_reminder",
-          "email_follow_up"
+          "email_follow_up",
+          "confirmation_type",
+          "confirmation_email",
+          "calendar_invitation",
+          "cancellation_email"
         ],
         "type": "object",
         "properties": {
@@ -15902,10 +15953,22 @@
           },
           "email_follow_up": {
             "$ref": "#/components/schemas/EventTypeNotificationSettingsEmailFollowUp"
+          },
+          "confirmation_type": {
+            "$ref": "#/components/schemas/EventTypeNotificationSettingsConfirmationType"
+          },
+          "confirmation_email": {
+            "$ref": "#/components/schemas/EventTypeNotificationSettingsConfirmationEmail"
+          },
+          "calendar_invitation": {
+            "$ref": "#/components/schemas/EventTypeNotificationSettingsCalendarInvitation"
+          },
+          "cancellation_email": {
+            "$ref": "#/components/schemas/EventTypeNotificationSettingsCancellationEmail"
           }
         },
         "additionalProperties": false,
-        "description": "The reminders and the follow-up email that Calendly sends to invitees of an Event Type.",
+        "description": "The notifications that Calendly sends to invitees of an Event Type. These are the reminders, the follow-up email, the booking confirmation, and the cancellation email.",
         "x-fern-ignore": true
       },
       "EventTypeReminderTiming": {
@@ -15965,6 +16028,18 @@
           },
           "email_follow_up": {
             "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequestEmailFollowUp"
+          },
+          "confirmation_type": {
+            "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequestConfirmationType"
+          },
+          "confirmation_email": {
+            "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequestConfirmationEmail"
+          },
+          "calendar_invitation": {
+            "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequestCalendarInvitation"
+          },
+          "cancellation_email": {
+            "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequestCancellationEmail"
           }
         },
         "additionalProperties": false,
@@ -21484,6 +21559,63 @@
         "additionalProperties": false,
         "description": "The email that Calendly sends to each invitee after the event."
       },
+      "EventTypeNotificationSettingsConfirmationEmail": {
+        "required": [
+          "subject",
+          "body"
+        ],
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "The subject of the confirmation email, in plain text. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060Confirmed: {{event_name}} with {{my_name}} on {{event_date}}\u0060. For an Event Type with a \u0060pooling_type\u0060, the default uses \u0060{{team_member_name}}\u0060 in place of \u0060{{my_name}}\u0060. If your plan does not include custom notification text, Calendly sends the default text."
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the confirmation email, in HTML. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} is scheduled.\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E\u0060. For an Event Type with a \u0060pooling_type\u0060, the default uses \u0060{{team_member_name}}\u0060 in place of \u0060{{my_name}}\u0060. If your plan does not include custom notification text, Calendly sends the default text."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The email that Calendly sends to the invitee when they book. Calendly sends it when \u0060confirmation_type\u0060 is \u0060email\u0060, or when Calendly cannot send the calendar invitation. This email is always on."
+      },
+      "EventTypeNotificationSettingsCalendarInvitation": {
+        "required": [
+          "subject",
+          "body"
+        ],
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "The title of the calendar event, in plain text. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060{{invitee_full_name}} and {{my_name}}\u0060. For an Event Type with a \u0060pooling_type\u0060, the default uses \u0060{{team_member_name}}\u0060 in place of \u0060{{my_name}}\u0060. If your plan does not include custom notification text, Calendly sends the default text."
+          },
+          "body": {
+            "type": "string",
+            "description": "The description of the calendar event, in HTML. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060\u003Cp\u003E\u003Cb\u003EEvent Name\u003C/b\u003E\u003Cbr\u003E {{event_name}}\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E\u0060. If your plan does not include custom notification text, Calendly sends the default text."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The calendar invitation that Calendly sends to the invitee when they book. Calendly sends it when \u0060confirmation_type\u0060 is \u0060calendar_invitation\u0060 and the booked host has a connected calendar that can send invitations."
+      },
+      "EventTypeNotificationSettingsCancellationEmail": {
+        "required": [
+          "subject",
+          "body"
+        ],
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "The subject of the cancellation email, in plain text. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060Canceled: {{event_name}} with {{my_name}} on {{event_date}}\u0060. For an Event Type with a \u0060pooling_type\u0060, the default uses \u0060{{team_member_name}}\u0060 in place of \u0060{{my_name}}\u0060. If your plan does not include custom notification text, Calendly sends the default text."
+          },
+          "body": {
+            "type": "string",
+            "description": "The body of the cancellation email, in HTML. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} has been canceled.\u003C/p\u003E\u0060. For an Event Type with a \u0060pooling_type\u0060, the English default is \u0060\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{team_member_name}} at {{event_time}} on {{event_date}} has been canceled by {{canceled_by}}.\u003C/p\u003E\u0060. If your plan does not include custom notification text, Calendly sends the default text."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The email that Calendly sends to the invitee when the event is canceled. This email is always on."
+      },
       "UpdateEventTypeNotificationSettingsRequestEmailReminder": {
         "minProperties": 1,
         "type": "object",
@@ -21576,6 +21708,66 @@
         },
         "additionalProperties": false,
         "description": "The email that Calendly sends to each invitee after the event. Send at least one property. Send only the properties that you want to change."
+      },
+      "UpdateEventTypeNotificationSettingsRequestConfirmationEmail": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "subject": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The subject of the confirmation email, in plain text. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The body of the confirmation email, in HTML. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The email that Calendly sends to the invitee when they book. Send at least one property. Send only the properties that you want to change."
+      },
+      "UpdateEventTypeNotificationSettingsRequestCalendarInvitation": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "subject": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The title of the calendar event, in plain text. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The description of the calendar event, in HTML. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The calendar invitation that Calendly sends to the invitee when they book. Send at least one property. Send only the properties that you want to change."
+      },
+      "UpdateEventTypeNotificationSettingsRequestCancellationEmail": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "subject": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The subject of the cancellation email, in plain text. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          },
+          "body": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The body of the cancellation email, in HTML. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The email that Calendly sends to the invitee when the event is canceled. Send at least one property. Send only the properties that you want to change."
       },
       "EventType2InviteesCounter": {
         "required": [
@@ -26900,6 +27092,29 @@
           ]
         }
       },
+      "EventTypeNotificationSettingsConfirmationType": {
+        "enum": [
+          "email",
+          "calendar_invitation"
+        ],
+        "type": "string",
+        "description": "How Calendly confirms a booking to the invitee. The default is \u0060email\u0060.\n- \u0060email\u0060: Calendly sends \u0060confirmation_email\u0060.\n- \u0060calendar_invitation\u0060: Calendly sends \u0060calendar_invitation\u0060 from the calendar of the booked host. If that host has no connected calendar that can send invitations, Calendly sends \u0060confirmation_email\u0060. This field still shows \u0060calendar_invitation\u0060.\n\nYou cannot set \u0060calendar_invitation\u0060 for a group Event Type.",
+        "example": "email",
+        "x-ms-enum": {
+          "name": "EventTypeNotificationSettingsConfirmationType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "email",
+              "name": "Email"
+            },
+            {
+              "value": "calendar_invitation",
+              "name": "CalendarInvitation"
+            }
+          ]
+        }
+      },
       "EventTypeReminderTimingUnit": {
         "enum": [
           "minutes",
@@ -26952,6 +27167,28 @@
             {
               "value": "days",
               "name": "Days"
+            }
+          ]
+        }
+      },
+      "UpdateEventTypeNotificationSettingsRequestConfirmationType": {
+        "enum": [
+          "email",
+          "calendar_invitation"
+        ],
+        "type": "string",
+        "description": "How Calendly confirms a booking to the invitee. \u0060null\u0060 is not allowed.\n- \u0060email\u0060: Calendly sends \u0060confirmation_email\u0060.\n- \u0060calendar_invitation\u0060: Calendly sends \u0060calendar_invitation\u0060. If the booked host has no connected calendar that can send invitations, Calendly sends \u0060confirmation_email\u0060. The saved value stays \u0060calendar_invitation\u0060.\n\nGroup Event Types support only \u0060email\u0060. \u0060calendar_invitation\u0060 for a group Event Type returns 400 with the code \u0060not_supported_for_event_type\u0060.",
+        "x-ms-enum": {
+          "name": "UpdateEventTypeNotificationSettingsRequestConfirmationType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "email",
+              "name": "Email"
+            },
+            {
+              "value": "calendar_invitation",
+              "name": "CalendarInvitation"
             }
           ]
         }
