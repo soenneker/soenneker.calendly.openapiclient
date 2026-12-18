@@ -20,8 +20,12 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("calendar_invitation") is null) { _explicitNullValueCalendarInvitation = default!; _explicitNullProperties?.Remove("calendar_invitation"); }
             else if (parseNode.GetChildNode("calendar_invitation") is { } nullNodeCalendarInvitation && nullNodeCalendarInvitation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CalendarInvitation = null;
+            if (parseNode.GetChildNode("cancel_and_reschedule_links_enabled") is null) { _explicitNullValueCancelAndRescheduleLinksEnabled = default!; _explicitNullProperties?.Remove("cancel_and_reschedule_links_enabled"); }
+            else if (parseNode.GetChildNode("cancel_and_reschedule_links_enabled") is { } nullNodeCancelAndRescheduleLinksEnabled && nullNodeCancelAndRescheduleLinksEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CancelAndRescheduleLinksEnabled = null;
             if (parseNode.GetChildNode("cancellation_email") is null) { _explicitNullValueCancellationEmail = default!; _explicitNullProperties?.Remove("cancellation_email"); }
             else if (parseNode.GetChildNode("cancellation_email") is { } nullNodeCancellationEmail && nullNodeCancellationEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CancellationEmail = null;
+            if (parseNode.GetChildNode("cancellation_policy") is null) { _explicitNullValueCancellationPolicy = default!; _explicitNullProperties?.Remove("cancellation_policy"); }
+            else if (parseNode.GetChildNode("cancellation_policy") is { } nullNodeCancellationPolicy && nullNodeCancellationPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CancellationPolicy = null;
             if (parseNode.GetChildNode("confirmation_email") is null) { _explicitNullValueConfirmationEmail = default!; _explicitNullProperties?.Remove("confirmation_email"); }
             else if (parseNode.GetChildNode("confirmation_email") is { } nullNodeConfirmationEmail && nullNodeConfirmationEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfirmationEmail = null;
             if (parseNode.GetChildNode("confirmation_type") is null) { _explicitNullValueConfirmationType = default!; _explicitNullProperties?.Remove("confirmation_type"); }
@@ -30,6 +34,8 @@ namespace Soenneker.Calendly.OpenApiClient.Models
             else if (parseNode.GetChildNode("email_follow_up") is { } nullNodeEmailFollowUp && nullNodeEmailFollowUp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmailFollowUp = null;
             if (parseNode.GetChildNode("email_reminder") is null) { _explicitNullValueEmailReminder = default!; _explicitNullProperties?.Remove("email_reminder"); }
             else if (parseNode.GetChildNode("email_reminder") is { } nullNodeEmailReminder && nullNodeEmailReminder.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmailReminder = null;
+            if (parseNode.GetChildNode("reply_to") is null) { _explicitNullValueReplyTo = default!; _explicitNullProperties?.Remove("reply_to"); }
+            else if (parseNode.GetChildNode("reply_to") is { } nullNodeReplyTo && nullNodeReplyTo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReplyTo = null;
             if (parseNode.GetChildNode("text_reminder") is null) { _explicitNullValueTextReminder = default!; _explicitNullProperties?.Remove("text_reminder"); }
             else if (parseNode.GetChildNode("text_reminder") is { } nullNodeTextReminder && nullNodeTextReminder.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TextReminder = null;
         }
@@ -44,6 +50,9 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         public global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestCalendarInvitation CalendarInvitation { get => _explicitNullValueCalendarInvitation; set { _explicitNullValueCalendarInvitation = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("calendar_invitation"); else _explicitNullProperties?.Remove("calendar_invitation"); } }
         private global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestCalendarInvitation _explicitNullValueCalendarInvitation = default!;
 #endif
+        /// <summary>`true` to include links to cancel and reschedule the event in the confirmation email, the email reminders, and the calendar event description. `false` to hide the links. Invitees can still cancel or reschedule in other ways. Turning off the links needs cancellation policies on the plan of the organization owner. `null` is not allowed.</summary>
+        public bool? CancelAndRescheduleLinksEnabled { get => _explicitNullValueCancelAndRescheduleLinksEnabled; set { _explicitNullValueCancelAndRescheduleLinksEnabled = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cancel_and_reschedule_links_enabled"); else _explicitNullProperties?.Remove("cancel_and_reschedule_links_enabled"); } }
+        private bool? _explicitNullValueCancelAndRescheduleLinksEnabled = default!;
         /// <summary>The email that Calendly sends to the invitee when the event is canceled. Send at least one property. Send only the properties that you want to change.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -53,6 +62,16 @@ namespace Soenneker.Calendly.OpenApiClient.Models
 #else
         public global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestCancellationEmail CancellationEmail { get => _explicitNullValueCancellationEmail; set { _explicitNullValueCancellationEmail = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cancellation_email"); else _explicitNullProperties?.Remove("cancellation_email"); } }
         private global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestCancellationEmail _explicitNullValueCancellationEmail = default!;
+#endif
+        /// <summary>The cancellation policy, in plain text. The maximum is 1,024 characters. Calendly shows it to invitees above the cancel and reschedule links. Calendly does not enforce the policy. `null` removes the policy. `&quot;&quot;` and text with only whitespace are not allowed. A policy that is different from the saved policy needs cancellation policies on the plan of the organization owner.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CancellationPolicy { get => _explicitNullValueCancellationPolicy; set { _explicitNullValueCancellationPolicy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cancellation_policy"); else _explicitNullProperties?.Remove("cancellation_policy"); } }
+        private string? _explicitNullValueCancellationPolicy = default!;
+#nullable restore
+#else
+        public string CancellationPolicy { get => _explicitNullValueCancellationPolicy; set { _explicitNullValueCancellationPolicy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cancellation_policy"); else _explicitNullProperties?.Remove("cancellation_policy"); } }
+        private string _explicitNullValueCancellationPolicy = default!;
 #endif
         /// <summary>The email that Calendly sends to the invitee when they book. Send at least one property. Send only the properties that you want to change.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -87,6 +106,9 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         public global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestEmailReminder EmailReminder { get => _explicitNullValueEmailReminder; set { _explicitNullValueEmailReminder = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email_reminder"); else _explicitNullProperties?.Remove("email_reminder"); } }
         private global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestEmailReminder _explicitNullValueEmailReminder = default!;
 #endif
+        /// <summary>Where invitee replies to Calendly emails go. `null` is not allowed.- `host`: The emails show the host&apos;s name. Replies go to the email address of each host of the event.- `no_reply`: The emails come from a Calendly no-reply address. Replies do not reach the host.</summary>
+        public global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestReplyTo? ReplyTo { get => _explicitNullValueReplyTo; set { _explicitNullValueReplyTo = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reply_to"); else _explicitNullProperties?.Remove("reply_to"); } }
+        private global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestReplyTo? _explicitNullValueReplyTo = default!;
         /// <summary>The text message (SMS) that Calendly sends to the invitee before the event. Send at least one property. Send only the properties that you want to change.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -113,14 +135,17 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "calendar_invitation", n => { CalendarInvitation = n.GetObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestCalendarInvitation>(global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestCalendarInvitation.CreateFromDiscriminatorValue); } },
+                { "cancel_and_reschedule_links_enabled", n => { CancelAndRescheduleLinksEnabled = n.GetBoolValue(); } },
                 { "cancellation_email", n => { CancellationEmail = n.GetObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestCancellationEmail>(global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestCancellationEmail.CreateFromDiscriminatorValue); } },
+                { "cancellation_policy", n => { CancellationPolicy = n.GetStringValue(); } },
                 { "confirmation_email", n => { ConfirmationEmail = n.GetObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestConfirmationEmail>(global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestConfirmationEmail.CreateFromDiscriminatorValue); } },
                 { "confirmation_type", n => { ConfirmationType = n.GetEnumValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestConfirmationType>(); } },
                 { "email_follow_up", n => { EmailFollowUp = n.GetObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestEmailFollowUp>(global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestEmailFollowUp.CreateFromDiscriminatorValue); } },
                 { "email_reminder", n => { EmailReminder = n.GetObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestEmailReminder>(global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestEmailReminder.CreateFromDiscriminatorValue); } },
+                { "reply_to", n => { ReplyTo = n.GetEnumValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestReplyTo>(); } },
                 { "text_reminder", n => { TextReminder = n.GetObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestTextReminder>(global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestTextReminder.CreateFromDiscriminatorValue); } },
             };
         }
@@ -132,11 +157,14 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestCalendarInvitation>("calendar_invitation", CalendarInvitation);
+            writer.WriteBoolValue("cancel_and_reschedule_links_enabled", CancelAndRescheduleLinksEnabled);
             writer.WriteObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestCancellationEmail>("cancellation_email", CancellationEmail);
+            writer.WriteStringValue("cancellation_policy", CancellationPolicy);
             writer.WriteObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestConfirmationEmail>("confirmation_email", ConfirmationEmail);
             writer.WriteEnumValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestConfirmationType>("confirmation_type", ConfirmationType);
             writer.WriteObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestEmailFollowUp>("email_follow_up", EmailFollowUp);
             writer.WriteObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestEmailReminder>("email_reminder", EmailReminder);
+            writer.WriteEnumValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestReplyTo>("reply_to", ReplyTo);
             writer.WriteObjectValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeNotificationSettingsRequestTextReminder>("text_reminder", TextReminder);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

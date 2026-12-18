@@ -13,6 +13,7 @@ using Soenneker.Calendly.OpenApiClient.Contacts;
 using Soenneker.Calendly.OpenApiClient.Data_compliance;
 using Soenneker.Calendly.OpenApiClient.Event_type_availability_schedules;
 using Soenneker.Calendly.OpenApiClient.Event_type_available_times;
+using Soenneker.Calendly.OpenApiClient.Event_type_meeting_limits;
 using Soenneker.Calendly.OpenApiClient.Event_type_memberships;
 using Soenneker.Calendly.OpenApiClient.Event_type_notification_settings;
 using Soenneker.Calendly.OpenApiClient.Event_types;
@@ -95,6 +96,11 @@ namespace Soenneker.Calendly.OpenApiClient
         public global::Soenneker.Calendly.OpenApiClient.Event_type_available_times.Event_type_available_timesRequestBuilder Event_type_available_times
         {
             get => new global::Soenneker.Calendly.OpenApiClient.Event_type_available_times.Event_type_available_timesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The event_type_meeting_limits property</summary>
+        public global::Soenneker.Calendly.OpenApiClient.Event_type_meeting_limits.Event_type_meeting_limitsRequestBuilder Event_type_meeting_limits
+        {
+            get => new global::Soenneker.Calendly.OpenApiClient.Event_type_meeting_limits.Event_type_meeting_limitsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The event_type_memberships property</summary>
         public global::Soenneker.Calendly.OpenApiClient.Event_type_memberships.Event_type_membershipsRequestBuilder Event_type_memberships

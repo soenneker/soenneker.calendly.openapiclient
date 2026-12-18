@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -31,12 +32,24 @@ namespace Soenneker.Calendly.OpenApiClient.Models
             else if (parseNode.GetChildNode("duration") is { } nullNodeDuration && nullNodeDuration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Duration = null;
             if (parseNode.GetChildNode("duration_options") is null) { _explicitNullValueDurationOptions = default!; _explicitNullProperties?.Remove("duration_options"); }
             else if (parseNode.GetChildNode("duration_options") is { } nullNodeDurationOptions && nullNodeDurationOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DurationOptions = null;
+            if (parseNode.GetChildNode("end_date") is null) { _explicitNullValueEndDate = default!; _explicitNullProperties?.Remove("end_date"); }
+            else if (parseNode.GetChildNode("end_date") is { } nullNodeEndDate && nullNodeEndDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EndDate = null;
             if (parseNode.GetChildNode("locale") is null) { _explicitNullValueLocale = default!; _explicitNullProperties?.Remove("locale"); }
             else if (parseNode.GetChildNode("locale") is { } nullNodeLocale && nullNodeLocale.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Locale = null;
             if (parseNode.GetChildNode("locations") is null) { _explicitNullValueLocations = default!; _explicitNullProperties?.Remove("locations"); }
             else if (parseNode.GetChildNode("locations") is { } nullNodeLocations && nullNodeLocations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Locations = null;
+            if (parseNode.GetChildNode("locked_timezone") is null) { _explicitNullValueLockedTimezone = default!; _explicitNullProperties?.Remove("locked_timezone"); }
+            else if (parseNode.GetChildNode("locked_timezone") is { } nullNodeLockedTimezone && nullNodeLockedTimezone.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockedTimezone = null;
+            if (parseNode.GetChildNode("max_booking_time") is null) { _explicitNullValueMaxBookingTime = default!; _explicitNullProperties?.Remove("max_booking_time"); }
+            else if (parseNode.GetChildNode("max_booking_time") is { } nullNodeMaxBookingTime && nullNodeMaxBookingTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxBookingTime = null;
+            if (parseNode.GetChildNode("min_booking_time") is null) { _explicitNullValueMinBookingTime = default!; _explicitNullProperties?.Remove("min_booking_time"); }
+            else if (parseNode.GetChildNode("min_booking_time") is { } nullNodeMinBookingTime && nullNodeMinBookingTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MinBookingTime = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("period_type") is null) { _explicitNullValuePeriodType = default!; _explicitNullProperties?.Remove("period_type"); }
+            else if (parseNode.GetChildNode("period_type") is { } nullNodePeriodType && nullNodePeriodType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PeriodType = null;
+            if (parseNode.GetChildNode("start_date") is null) { _explicitNullValueStartDate = default!; _explicitNullProperties?.Remove("start_date"); }
+            else if (parseNode.GetChildNode("start_date") is { } nullNodeStartDate && nullNodeStartDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartDate = null;
             if (parseNode.GetChildNode("start_time_increment") is null) { _explicitNullValueStartTimeIncrement = default!; _explicitNullProperties?.Remove("start_time_increment"); }
             else if (parseNode.GetChildNode("start_time_increment") is { } nullNodeStartTimeIncrement && nullNodeStartTimeIncrement.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartTimeIncrement = null;
         }
@@ -85,6 +98,9 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         public List<int?> DurationOptions { get => _explicitNullValueDurationOptions; set { _explicitNullValueDurationOptions = value; AdditionalData?.Remove("duration_options"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duration_options"); else _explicitNullProperties?.Remove("duration_options"); } }
         private List<int?> _explicitNullValueDurationOptions = default!;
 #endif
+        /// <summary>The last date that invitees can book. Format `YYYY-MM-DD`. On or after `start_date`. Past dates are allowed. Send only when `period_type` is `fixed` after the update. If you change `period_type` to `fixed`, you must send this field. Otherwise, when omitted, the current value is kept. If you change `period_type` from `fixed` to another type, the response returns `null` for this field.</summary>
+        public Date? EndDate { get => _explicitNullValueEndDate; set { _explicitNullValueEndDate = value; AdditionalData?.Remove("end_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("end_date"); else _explicitNullProperties?.Remove("end_date"); } }
+        private Date? _explicitNullValueEndDate = default!;
         /// <summary>The locale on the event type, used to determine the language of the event type&apos;s scheduling page</summary>
         public global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeRequestLocale? Locale { get => _explicitNullValueLocale; set { _explicitNullValueLocale = value; AdditionalData?.Remove("locale"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locale"); else _explicitNullProperties?.Remove("locale"); } }
         private global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeRequestLocale? _explicitNullValueLocale = default!;
@@ -98,6 +114,22 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         public List<global::Soenneker.Calendly.OpenApiClient.Models.LocationConfiguration> Locations { get => _explicitNullValueLocations; set { _explicitNullValueLocations = value; AdditionalData?.Remove("locations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locations"); else _explicitNullProperties?.Remove("locations"); } }
         private List<global::Soenneker.Calendly.OpenApiClient.Models.LocationConfiguration> _explicitNullValueLocations = default!;
 #endif
+        /// <summary>The IANA time zone that invitees see times in, for example `America/Los_Angeles`. `null` lets invitees see times in their own time zone. Changes only what invitees see. It does not change the host&apos;s time zone or an availability schedule. When omitted, the current value is kept.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LockedTimezone { get => _explicitNullValueLockedTimezone; set { _explicitNullValueLockedTimezone = value; AdditionalData?.Remove("locked_timezone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locked_timezone"); else _explicitNullProperties?.Remove("locked_timezone"); } }
+        private string? _explicitNullValueLockedTimezone = default!;
+#nullable restore
+#else
+        public string LockedTimezone { get => _explicitNullValueLockedTimezone; set { _explicitNullValueLockedTimezone = value; AdditionalData?.Remove("locked_timezone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locked_timezone"); else _explicitNullProperties?.Remove("locked_timezone"); } }
+        private string _explicitNullValueLockedTimezone = default!;
+#endif
+        /// <summary>How far in the future invitees can book, in minutes. A whole number of days (a multiple of 1440), from 1440 to 2147483520. For example, 43200 is 30 days. Send only when `period_type` is `moving` or `available_moving` after the update. If you change `period_type` to `moving` or `available_moving`, you must send this field. Otherwise, when omitted, the current value is kept. If you change `period_type` to `fixed` or `unlimited`, the response returns `null` for this field.</summary>
+        public int? MaxBookingTime { get => _explicitNullValueMaxBookingTime; set { _explicitNullValueMaxBookingTime = value; AdditionalData?.Remove("max_booking_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_booking_time"); else _explicitNullProperties?.Remove("max_booking_time"); } }
+        private int? _explicitNullValueMaxBookingTime = default!;
+        /// <summary>Minimum notice, in seconds. Invitees cannot book a meeting that starts sooner than this. A whole number of minutes (a multiple of 60), from 0 to 31556940 (about one year). For example, 14400 is 4 hours. 0 removes the minimum notice. Applies to every `period_type`. When omitted, the current value is kept.</summary>
+        public int? MinBookingTime { get => _explicitNullValueMinBookingTime; set { _explicitNullValueMinBookingTime = value; AdditionalData?.Remove("min_booking_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("min_booking_time"); else _explicitNullProperties?.Remove("min_booking_time"); } }
+        private int? _explicitNullValueMinBookingTime = default!;
         /// <summary>The event type name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -108,6 +140,12 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
+        /// <summary>How the date range for bookings is calculated:- `fixed`: invitees can book only between `start_date` and `end_date`. Also send `start_date` and `end_date` when you change to `fixed`.- `moving`: invitees can book within a rolling window of calendar days. Also send `max_booking_time` when you change to `moving`.- `available_moving`: invitees can book within a rolling window of weekdays (Monday through Friday). Also send `max_booking_time` when you change to `available_moving`.- `unlimited`: invitees can book with no date range limit.When omitted, the current value is kept.</summary>
+        public global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeRequestPeriodType? PeriodType { get => _explicitNullValuePeriodType; set { _explicitNullValuePeriodType = value; AdditionalData?.Remove("period_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("period_type"); else _explicitNullProperties?.Remove("period_type"); } }
+        private global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeRequestPeriodType? _explicitNullValuePeriodType = default!;
+        /// <summary>The first date that invitees can book. Format `YYYY-MM-DD`. On or before `end_date`. Past dates are allowed. Send only when `period_type` is `fixed` after the update. If you change `period_type` to `fixed`, you must send this field. Otherwise, when omitted, the current value is kept. If you change `period_type` from `fixed` to another type, the response returns `null` for this field.</summary>
+        public Date? StartDate { get => _explicitNullValueStartDate; set { _explicitNullValueStartDate = value; AdditionalData?.Remove("start_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_date"); else _explicitNullProperties?.Remove("start_date"); } }
+        private Date? _explicitNullValueStartDate = default!;
         /// <summary>How often available start times are offered, in minutes. A whole number from 5 to 720. When omitted, the current value is kept.</summary>
         public int? StartTimeIncrement { get => _explicitNullValueStartTimeIncrement; set { _explicitNullValueStartTimeIncrement = value; AdditionalData?.Remove("start_time_increment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_time_increment"); else _explicitNullProperties?.Remove("start_time_increment"); } }
         private int? _explicitNullValueStartTimeIncrement = default!;
@@ -134,7 +172,7 @@ namespace Soenneker.Calendly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "active", n => { Active = n.GetBoolValue(); } },
                 { "after_buffer", n => { AfterBuffer = n.GetIntValue(); } },
@@ -143,9 +181,15 @@ namespace Soenneker.Calendly.OpenApiClient.Models
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "duration", n => { Duration = n.GetIntValue(); } },
                 { "duration_options", n => { DurationOptions = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "end_date", n => { EndDate = n.GetDateValue(); } },
                 { "locale", n => { var parsed = n.GetEnumValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeRequestLocale>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueLocale = default; _explicitNullProperties?.Remove("locale"); AdditionalData["locale"] = unknown; } else { Locale = parsed; AdditionalData.Remove("locale"); } } },
                 { "locations", n => { Locations = n.GetCollectionOfObjectValues<global::Soenneker.Calendly.OpenApiClient.Models.LocationConfiguration>(global::Soenneker.Calendly.OpenApiClient.Models.LocationConfiguration.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "locked_timezone", n => { LockedTimezone = n.GetStringValue(); } },
+                { "max_booking_time", n => { MaxBookingTime = n.GetIntValue(); } },
+                { "min_booking_time", n => { MinBookingTime = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "period_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeRequestPeriodType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePeriodType = default; _explicitNullProperties?.Remove("period_type"); AdditionalData["period_type"] = unknown; } else { PeriodType = parsed; AdditionalData.Remove("period_type"); } } },
+                { "start_date", n => { StartDate = n.GetDateValue(); } },
                 { "start_time_increment", n => { StartTimeIncrement = n.GetIntValue(); } },
             };
         }
@@ -163,9 +207,15 @@ namespace Soenneker.Calendly.OpenApiClient.Models
             writer.WriteStringValue("description", Description);
             writer.WriteIntValue("duration", Duration);
             writer.WriteCollectionOfPrimitiveValues<int?>("duration_options", DurationOptions);
+            writer.WriteDateValue("end_date", EndDate);
             writer.WriteEnumValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeRequestLocale>("locale", Locale);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Calendly.OpenApiClient.Models.LocationConfiguration>("locations", Locations);
+            writer.WriteStringValue("locked_timezone", LockedTimezone);
+            writer.WriteIntValue("max_booking_time", MaxBookingTime);
+            writer.WriteIntValue("min_booking_time", MinBookingTime);
             writer.WriteStringValue("name", Name);
+            writer.WriteEnumValue<global::Soenneker.Calendly.OpenApiClient.Models.UpdateEventTypeRequestPeriodType>("period_type", PeriodType);
+            writer.WriteDateValue("start_date", StartDate);
             writer.WriteIntValue("start_time_increment", StartTimeIncrement);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

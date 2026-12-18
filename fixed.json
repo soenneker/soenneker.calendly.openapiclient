@@ -1163,6 +1163,124 @@
         ]
       }
     },
+    "/users/{uuid}/calendar_sync_settings": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get User Calendar Sync Settings",
+        "description": "Returns a single calendar sync settings resource for a user. It includes the destination calendar that the settings apply to.\n\n\u0060uuid\u0060 must be the authenticated user or \u0060me\u0060. For any other user, the request returns 403.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060user_settings:read\u0060\n\u003C/Info\u003E",
+        "operationId": "GetUserCalendarSyncSettings",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "The user\u0027s UUID, or \u0060me\u0060 for the authenticated user.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "AAAAAAAAAAAAAAAA"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUserCalendarSyncSettings200Response"
+                },
+                "examples": {
+                  "User calendar sync settings": {
+                    "value": {
+                      "resource": {
+                        "uri": "https://api.calendly.com/users/AAAAAAAAAAAAAAAA/calendar_sync_settings",
+                        "user": "https://api.calendly.com/users/AAAAAAAAAAAAAAAA",
+                        "include_buffers": true,
+                        "destination_calendar": {
+                          "calendar_account_kind": "google",
+                          "account_email": "pat@example.com",
+                          "name": "pat@example.com",
+                          "supports_buffers": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/INVALID_ARGUMENT"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "Permission denied or insufficient scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedAndScopesForbiddenResponseError"
+                },
+                "examples": {
+                  "Caller does not have access": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource."
+                    }
+                  },
+                  "Caller has insufficient scope": {
+                    "value": {
+                      "title": "Insufficient scope",
+                      "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                      "required_scopes": [
+                        "availability:read",
+                        "availability:write",
+                        "event_guests:read",
+                        "event_types:write",
+                        "groups:read",
+                        "organizations:read",
+                        "routing_forms:read",
+                        "scheduled_events:read",
+                        "scheduled_events:write",
+                        "scheduling_links:write",
+                        "shares:write",
+                        "users:read",
+                        "webhooks:read",
+                        "webhooks:write"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "429": {
+            "$ref": "#/components/responses/RATE_LIMIT_EXCEEDED"
+          },
+          "500": {
+            "$ref": "#/components/responses/UNKNOWN"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          },
+          {
+            "personal_access_token": []
+          }
+        ],
+        "x-fern-ignore": true
+      }
+    },
     "/users/me/deletion": {
       "post": {
         "tags": [
@@ -1864,7 +1982,7 @@
           "Event Types"
         ],
         "summary": "Update Event Type",
-        "description": "Updates an event type. Changes only the fields that you send.\n\nWorks for event types with one host and for round robin, collective, and multi-pool event types. To change who hosts the event type, use Calendly.\n\nIf an admin locked a field on an admin-managed event type (\u0060admin_managed\u0060 is \u0060true\u0060), a change to that field returns 403. An admin can lock \u0060name\u0060, \u0060color\u0060, \u0060duration\u0060, \u0060duration_options\u0060, and \u0060description\u0060. An admin cannot lock \u0060active\u0060, \u0060locale\u0060, or \u0060locations\u0060. If you send a locked field with its current value, the request succeeds.\n\nThe request is all or nothing. If Calendly rejects one field, it saves no fields. A successful update sends the \u0060event_type.updated\u0060 webhook event.\n\n**Fields on round robin, collective, and multi-pool event types:**\n* You can change \u0060start_time_increment\u0060, \u0060before_buffer\u0060, and \u0060after_buffer\u0060, the same as on an event type with one host.\n* On a round robin event type, or a multi-pool event type with no collective pool, a request that includes \u0060locations\u0060 returns 400. These event types always use the location of each host. Change locations in Calendly. Collective event types do not return this error.\n* On a collective event type, a Zoom, GoTo Meeting, Microsoft Teams, or Webex location needs an organizer. The organizer is the host whose account creates the meeting. When you save, Calendly picks a host who has connected that account as the organizer. If no host has connected it, the request returns 400.\n* On a round robin event type, Calendly creates the meeting on the account of the assigned host.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
+        "description": "Updates an event type. Changes only the fields that you send.\n\nWorks for event types with one host and for round robin, collective, and multi-pool event types. To change who hosts the event type, use Calendly.\n\nIf an admin locked a field on an admin-managed event type (\u0060admin_managed\u0060 is \u0060true\u0060), a change to that field returns 403. An admin can lock \u0060name\u0060, \u0060color\u0060, \u0060duration\u0060, \u0060duration_options\u0060, and \u0060description\u0060. Locking the Availability section locks \u0060period_type\u0060, \u0060max_booking_time\u0060, \u0060start_date\u0060, \u0060end_date\u0060, and \u0060min_booking_time\u0060. Locking the Booking page section locks \u0060locked_timezone\u0060. An admin cannot lock \u0060active\u0060, \u0060locale\u0060, or \u0060locations\u0060. If you send a locked field with its current value, the request succeeds.\n\n**Booking rules** (\u0060period_type\u0060, \u0060max_booking_time\u0060, \u0060start_date\u0060, \u0060end_date\u0060, \u0060min_booking_time\u0060, and \u0060locked_timezone\u0060):\n* Each booking window field must fit the \u0060period_type\u0060 that the event type has after the update: the one you send, or else the current one. A field that does not fit returns 400.\n* If you change \u0060period_type\u0060, also send the fields that the new type needs: \u0060max_booking_time\u0060 for \u0060moving\u0060 and \u0060available_moving\u0060, or \u0060start_date\u0060 and \u0060end_date\u0060 for \u0060fixed\u0060. The response returns \u0060null\u0060 for the fields that the new type does not use.\n* A lone \u0060start_date\u0060 or \u0060end_date\u0060 is checked against the date that is already saved.\n* A one-off event type (\u0060type\u0060 is \u0060AdhocEventType\u0060) returns 400 for any of these fields. A one-off uses its date range to decide when it expires.\n* Only this endpoint returns these fields. Other endpoints that return an event type do not return them.\n\nThe request is all or nothing. If Calendly rejects one field, it saves no fields. A successful update sends the \u0060event_type.updated\u0060 webhook event.\n\n**Fields on round robin, collective, and multi-pool event types:**\n* You can change \u0060start_time_increment\u0060, \u0060before_buffer\u0060, and \u0060after_buffer\u0060, the same as on an event type with one host.\n* On a round robin event type, or a multi-pool event type with no collective pool, a request that includes \u0060locations\u0060 returns 400. These event types always use the location of each host. Change locations in Calendly. Collective event types do not return this error.\n* On a collective event type, a Zoom, GoTo Meeting, Microsoft Teams, or Webex location needs an organizer. The organizer is the host whose account creates the meeting. When you save, Calendly picks a host who has connected that account as the organizer. If no host has connected it, the request returns 400.\n* On a round robin event type, Calendly creates the meeting on the account of the assigned host.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
         "operationId": "UpdateEventType",
         "requestBody": {
           "content": {
@@ -1899,6 +2017,12 @@
                         "start_time_increment": 30,
                         "before_buffer": 0,
                         "after_buffer": 15,
+                        "period_type": "available_moving",
+                        "max_booking_time": 43200,
+                        "start_date": null,
+                        "end_date": null,
+                        "min_booking_time": 14400,
+                        "locked_timezone": null,
                         "kind": "solo",
                         "pooling_type": "round_robin",
                         "type": "StandardEventType",
@@ -9581,6 +9705,250 @@
         "x-zapier-exclude": true
       }
     },
+    "/event_type_meeting_limits": {
+      "get": {
+        "tags": [
+          "Availability"
+        ],
+        "summary": "List Event Type Meeting Limits",
+        "description": "Returns the limits on how many times one Event Type can be booked in a day, week, or month.\n\nThe collection holds one item for the requested Event Type and is not paginated. An Event Type without limits gets an item with all three limit fields \u0060null\u0060, not an empty collection or a 404. A round robin Event Type also has one item, because all of its hosts share one set of limits.\n\nThe authenticated user must be able to view the Event Type, the same check as getting the Event Type. Otherwise, the request returns 403. A managed Event Type template returns 400.\n\nA limit counts every scheduled meeting of this Event Type that is not canceled, whichever host it is with. On a round robin Event Type, all hosts share one limit; to cap one host, use that host\u0027s own meeting limits. A meeting counts once, however many invitees it has. Days are measured in the timezone of the Event Type\u0027s availability, weeks run Sunday through Saturday, and months are calendar months. These limits apply together with each host\u0027s own meeting limits, and the limit that is reached first makes the host unavailable.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060availability:read\u0060\n\u003C/Info\u003E",
+        "operationId": "ListEventTypeMeetingLimits",
+        "parameters": [
+          {
+            "name": "event_type",
+            "in": "query",
+            "description": "Returns the meeting limits of this Event Type. Use the Event Type\u0027s URI.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://api.calendly.com/event_types/BBBBBBBBBBBBBBBB",
+              "x-client-original-format": "uri"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListEventTypeMeetingLimits200Response"
+                },
+                "examples": {
+                  "Event Type meeting limits": {
+                    "value": {
+                      "collection": [
+                        {
+                          "event_type": "https://api.calendly.com/event_types/BBBBBBBBBBBBBBBB",
+                          "daily_limit": 2,
+                          "weekly_limit": null,
+                          "monthly_limit": null
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/INVALID_ARGUMENT"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "Permission denied or insufficient scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedAndScopesForbiddenResponseError"
+                },
+                "examples": {
+                  "Caller does not have access": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource."
+                    }
+                  },
+                  "Caller has insufficient scope": {
+                    "value": {
+                      "title": "Insufficient scope",
+                      "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                      "required_scopes": [
+                        "availability:read",
+                        "availability:write",
+                        "event_guests:read",
+                        "event_types:write",
+                        "groups:read",
+                        "organizations:read",
+                        "routing_forms:read",
+                        "scheduled_events:read",
+                        "scheduled_events:write",
+                        "scheduling_links:write",
+                        "shares:write",
+                        "users:read",
+                        "webhooks:read",
+                        "webhooks:write"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "429": {
+            "$ref": "#/components/responses/RATE_LIMIT_EXCEEDED"
+          },
+          "500": {
+            "$ref": "#/components/responses/UNKNOWN"
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          },
+          {
+            "personal_access_token": []
+          }
+        ],
+        "x-zapier-exclude": true
+      },
+      "patch": {
+        "tags": [
+          "Availability"
+        ],
+        "summary": "Update Event Type Meeting Limits",
+        "description": "Sets or removes the limits on how many times one Event Type can be booked in a day, week, or month.\n\nSend at least one of \u0060daily_limit\u0060, \u0060weekly_limit\u0060, or \u0060monthly_limit\u0060; a body with none of the three returns 400. Unknown fields are ignored. Omitted fields are left unchanged, and \u0060null\u0060 removes a limit. Each value must be a whole number from 1 to 9999; anything else, including \u00600\u0060, returns 400. Each period is independent, so a weekly limit lower than the daily limit is allowed. Setting the current values succeeds and returns the current state. Host limits and the limits on other Event Types are not changed.\n\nThe authenticated user must be able to edit the Event Type, the same check as editing it in Calendly. Otherwise, the request returns 403. On an Event Type that an admin manages, if the admin has locked its limits, a change to a limit returns 403 with a \u0060field_locked\u0060 entry in \u0060details\u0060 for each limit that would change. A limit sent with its current value is accepted. A managed Event Type template returns 400.\n\nA limit counts every scheduled meeting of this Event Type that is not canceled, whichever host it is with. On a round robin Event Type, all hosts share one limit; to cap one host, use that host\u0027s own meeting limits. These limits apply together with each host\u0027s own meeting limits, and the limit that is reached first makes the host unavailable.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060availability:write\u0060\n\u003C/Info\u003E",
+        "operationId": "UpdateEventTypeMeetingLimits",
+        "parameters": [
+          {
+            "name": "event_type",
+            "in": "query",
+            "description": "URI of the Event Type whose meeting limits should be changed.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://api.calendly.com/event_types/AAAAAAAAAAAAAAAA",
+              "x-client-original-format": "uri"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEventTypeMeetingLimitsRequest"
+              },
+              "examples": {
+                "Set the daily limit": {
+                  "value": {
+                    "daily_limit": 2
+                  }
+                },
+                "Remove the weekly limit": {
+                  "value": {
+                    "weekly_limit": null
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateEventTypeMeetingLimits200Response"
+                },
+                "examples": {
+                  "Set the daily limit": {
+                    "value": {
+                      "resource": {
+                        "event_type": "https://api.calendly.com/event_types/AAAAAAAAAAAAAAAA",
+                        "daily_limit": 2,
+                        "weekly_limit": null,
+                        "monthly_limit": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/INVALID_ARGUMENT"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "Permission denied or insufficient scope.\n\n* \u0060field_locked\u0060: an admin locked the limits on this admin-managed Event Type. The response has one entry in \u0060details\u0060 for each limit that you tried to change. A limit sent with its current value is not reported.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseError"
+                },
+                "examples": {
+                  "Caller does not have access": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource."
+                    }
+                  },
+                  "Limits are locked by an admin": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to change some fields on this event type.",
+                      "details": [
+                        {
+                          "parameter": "daily_limit",
+                          "message": "\u0060daily_limit\u0060 is locked by your admin. Remove \u0060daily_limit\u0060 from the request, or ask your admin to change it.",
+                          "code": "field_locked"
+                        }
+                      ]
+                    }
+                  },
+                  "Caller has insufficient scope": {
+                    "value": {
+                      "title": "Insufficient scope",
+                      "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                      "required_scopes": [
+                        "availability:write"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "429": {
+            "$ref": "#/components/responses/RATE_LIMIT_EXCEEDED"
+          },
+          "500": {
+            "$ref": "#/components/responses/UNKNOWN"
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          },
+          {
+            "personal_access_token": []
+          }
+        ],
+        "x-zapier-exclude": true
+      }
+    },
     "/teams": {
       "get": {
         "tags": [
@@ -10799,7 +11167,7 @@
           "Event Types"
         ],
         "summary": "List Event Type Notification Settings",
-        "description": "Returns a list of Event Type notification settings. The list holds one item for the Event Type in \u0060event_type\u0060. The item shows the notifications that Calendly sends to invitees of the Event Type: the email reminder, the text reminder, the follow-up email, the confirmation type, the confirmation email, the calendar invitation, and the cancellation email.\n\nThe collection always holds exactly one item and is not paginated.\n\nThe authenticated user must be able to view the Event Type. This is the same check as \u0060GET /event_types/{uuid}\u0060. Otherwise, the request returns 403.\n\nAn Event Type that has never been customized returns the defaults. The reminders and the follow-up are off (\u0060enabled\u0060 is \u0060false\u0060). The response still includes default \u0060timings\u0060: 24 hours before the event for reminders, and 1 hour after the event for the follow-up. Calendly uses those timings only when the notification is on. \u0060confirmation_type\u0060 is \u0060email\u0060. The text is the default text in the Event Type\u0027s \u0060locale\u0060. For more detail, see [Default settings](/docs/api-guides/event-type-notifications#default-settings).\n\nThe response shows the saved settings. A setting saved before a plan change stays in place, but Calendly may not use it. Each affected field tells you what Calendly does.\n\nTo learn how these settings differ from Workflows, and which template variables each field accepts, see [Event Type notifications](/docs/api-guides/event-type-notifications).\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:read\u0060\n\u003C/Info\u003E",
+        "description": "Returns a list of Event Type notification settings. The list holds one item for the Event Type in \u0060event_type\u0060. The list is not paginated.\n\nThe authenticated user must be able to view the Event Type. This is the same check as \u0060GET /event_types/{uuid}\u0060. Otherwise, the request returns 403.\n\nAn Event Type that has never been customized returns the default settings. The reminders and the follow-up are off. For each default, see [Default settings](/docs/api-guides/event-type-notifications#default-settings).\n\nThe response shows the saved settings. A setting saved before a plan change stays in place, but Calendly may not use it. Each affected field tells you what Calendly does.\n\nTo learn how these settings differ from Workflows, and which template variables each field accepts, see [Event Type notifications](/docs/api-guides/event-type-notifications).\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:read\u0060\n\u003C/Info\u003E",
         "operationId": "ListEventTypeNotificationSettings",
         "parameters": [
           {
@@ -10872,7 +11240,10 @@
                           "cancellation_email": {
                             "subject": "Canceled: {{event_name}} with {{my_name}} on {{event_date}}",
                             "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} has been canceled.\u003C/p\u003E"
-                          }
+                          },
+                          "cancellation_policy": null,
+                          "cancel_and_reschedule_links_enabled": true,
+                          "reply_to": "host"
                         }
                       ]
                     }
@@ -10930,7 +11301,10 @@
                           "cancellation_email": {
                             "subject": "Canceled: {{event_name}} with {{my_name}} on {{event_date}}",
                             "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} has been canceled.\u003C/p\u003E"
-                          }
+                          },
+                          "cancellation_policy": "Please cancel or reschedule at least 24 hours before the meeting.",
+                          "cancel_and_reschedule_links_enabled": false,
+                          "reply_to": "host"
                         }
                       ]
                     }
@@ -11003,14 +11377,14 @@
             "personal_access_token": []
           }
         ],
-        "x-fern-ignore": true
+        "x-zapier-exclude": true
       },
       "patch": {
         "tags": [
           "Event Types"
         ],
         "summary": "Update Event Type Notification Settings",
-        "description": "Updates the notification settings of an Event Type. Changes only the fields that you send.\n\nSend at least one field. You can change \u0060email_reminder\u0060, \u0060text_reminder\u0060, \u0060email_follow_up\u0060, \u0060confirmation_type\u0060, \u0060confirmation_email\u0060, \u0060calendar_invitation\u0060, and \u0060cancellation_email\u0060. Each nested object that you send must include at least one property. Other fields return 400 with the code \u0060unknown_field\u0060. Omitted fields, and omitted properties of a nested object, do not change. For example, \u0060{\u0022email_reminder\u0022: {\u0022enabled\u0022: true}}\u0060 turns on email reminders and keeps their text and timings.\n\n\u0060null\u0060 for a \u0060subject\u0060 or \u0060body\u0060 restores the default text. \u0060\u0022\u0022\u0060 is not allowed for \u0060subject\u0060 or \u0060body\u0060. \u0060null\u0060 is not allowed for \u0060enabled\u0060, \u0060timings\u0060, or \u0060confirmation_type\u0060.\n\n\u0060confirmation_type\u0060 is \u0060email\u0060 or \u0060calendar_invitation\u0060. Group Event Types support only \u0060email\u0060. If the booked host has no connected calendar that can send invitations, Calendly sends \u0060confirmation_email\u0060 in place of \u0060calendar_invitation\u0060. The saved value stays \u0060calendar_invitation\u0060.\n\n\u0060confirmation_email\u0060, \u0060calendar_invitation\u0060, and \u0060cancellation_email\u0060 are always on. They have only \u0060subject\u0060 and \u0060body\u0060. \u0060enabled\u0060 or \u0060timings\u0060 in these objects returns 400 with the code \u0060unknown_field\u0060.\n\n\u0060timings\u0060 replaces the full list. To add a reminder, get the current timings and send the full list. Each timing must be unique. The API sorts the timings latest first.\n\nEach of these errors returns 400, with a \u0060details\u0060 entry that names the field:\n- More than 3 timings for a reminder, or more than 1 for the follow-up (\u0060too_many_timings\u0060).\n- The same timing two or more times (\u0060duplicate_timing\u0060).\n- An \u0060interval\u0060 that is not a whole number or that is below the minimum, or a \u0060unit\u0060 that is not \u0060minutes\u0060, \u0060hours\u0060, or \u0060days\u0060 (\u0060invalid_timing\u0060).\n- An unknown template variable (\u0060invalid_template_variable\u0060). The error message lists the variables that the field accepts.\n- Invalid template syntax (\u0060invalid_template_syntax\u0060).\n- A \u0060text_reminder.body\u0060 longer than 180 characters (\u0060text_reminder_too_long\u0060). Each variable counts as its average length.\n- A link in a \u0060subject\u0060 or \u0060body\u0060 that the Calendly link safety check blocks (\u0060link_not_allowed\u0060).\n- A link in \u0060text_reminder.body\u0060 through a URL shortener, or to a domain that Calendly does not allow (\u0060link_not_allowed\u0060).\n- \u0060confirmation_type: calendar_invitation\u0060 for a group Event Type (\u0060not_supported_for_event_type\u0060).\n\nThe authenticated user must be able to edit the Event Type. This is the same check as when the user edits the Event Type in Calendly. An organization admin can edit the Event Types of other members where Calendly allows it. Otherwise, the request returns 403.\n\nIf the user can edit the Event Type, but the account plan does not include the feature that the Event Type needs, the request returns 403 with the code \u0060feature_not_in_plan\u0060. Examples are round robin, collective, multi-pool, team scheduling, or group Event Types. This \u0060details\u0060 entry does not name a field.\n\nThese conditions also return 403, with a \u0060details\u0060 entry that names the field:\n- An admin locked the notifications of a managed Event Type (\u0060field_locked\u0060). Each field that you send has its own \u0060details\u0060 entry, even when you send the current values.\n- The plan of the organization owner does not include a feature that the change needs (\u0060feature_not_in_plan\u0060).\n  - Turning on email reminders that are off needs email reminders.\n  - Turning on text reminders that are off needs text reminders.\n  - Turning on follow-up emails that are off needs email follow-ups.\n  - A \u0060subject\u0060 or \u0060body\u0060 that is different from both the saved text and the default text needs custom notification text. For \u0060text_reminder.body\u0060, it needs text reminders.\n  - Turning a notification off, sending the current values, restoring the default text, changing timings, and changing \u0060confirmation_type\u0060 do not need a notification feature.\n- The organization does not allow text messages, and you send \u0060text_reminder.enabled: true\u0060 (\u0060text_messages_disabled\u0060). This applies even when text reminders are already on.\n- Calendly does not let the user customize notifications at this time, and a \u0060subject\u0060 or \u0060body\u0060 is different from both the saved text and the default text (\u0060notification_customization_restricted\u0060). Turning a notification on or off is not a customization.\n\nCalendly sets the reminder times when an invitee books. Turning on a reminder or changing its timings applies to new bookings only. Turning off a reminder also stops the reminders that are already scheduled for existing bookings.\n\nChanges to \u0060confirmation_type\u0060, \u0060confirmation_email\u0060, and \u0060calendar_invitation\u0060 apply to new bookings only. Changes to \u0060cancellation_email\u0060 apply to cancellations after the change.\n\nIf the request passes the checks above, sending the current values succeeds and returns the current settings. The Event Type and its other settings do not change. This endpoint does not fire the \u0060event_type.updated\u0060 webhook event.\n\nTo learn how these settings differ from Workflows, and which template variables each field accepts, see [Event Type notifications](/docs/api-guides/event-type-notifications).\n\nEach feature below applies only to the matching change under \u0060feature_not_in_plan\u0060 above.\n\n**Note:** Requires custom notification text on your plan.\n\n**Note:** Requires email reminders on your plan.\n\n**Note:** Requires text reminders on your plan.\n\n**Note:** Requires email follow-ups on your plan.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
+        "description": "Updates the notification settings of an Event Type. Changes only the fields that you send.\n\nSend at least one field. Omitted fields, and omitted properties of a nested object, do not change. For example, \u0060{\u0022email_reminder\u0022: {\u0022enabled\u0022: true}}\u0060 turns on email reminders and keeps their text and timings. \u0060null\u0060 for a \u0060subject\u0060 or \u0060body\u0060 restores the default text. \u0060timings\u0060 replaces the full list. To add a reminder, get the current timings and send the full list.\n\nTurning on a reminder or changing its timings applies to new bookings only. Turning off a reminder also stops the reminders that are already scheduled for existing bookings. Sending the current values succeeds and returns the current settings. The Event Type and its other settings do not change. This endpoint does not fire the \u0060event_type.updated\u0060 webhook event.\n\nThe authenticated user must be able to edit the Event Type. This is the same check as when the user edits the Event Type in Calendly. An organization admin can edit the Event Types of other members where Calendly allows it. Otherwise, the request returns 403.\n\nAn invalid value returns 400. A locked managed Event Type, a missing plan feature, or a restriction on text messages or customization returns 403. Each error has a \u0060details\u0060 entry with a \u0060code\u0060. The entry names the field in \u0060parameter\u0060 where it applies. For each code, see [Errors](/docs/api-guides/event-type-notifications#errors).\n\nTo learn how these settings differ from Workflows, when each change takes effect, and which template variables each field accepts, see [Event Type notifications](/docs/api-guides/event-type-notifications).\n\nEach feature below applies only to some changes. See [Plan features](/docs/api-guides/event-type-notifications#plan-features).\n\n**Note:** Requires custom notification text on your plan.\n\n**Note:** Requires email reminders on your plan.\n\n**Note:** Requires text reminders on your plan.\n\n**Note:** Requires email follow-ups on your plan.\n\n**Note:** Requires cancellation policies on your plan.\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060event_types:write\u0060\n\u003C/Info\u003E",
         "operationId": "UpdateEventTypeNotificationSettings",
         "parameters": [
           {
@@ -11065,6 +11439,17 @@
                     "calendar_invitation": {
                       "body": "\u003Cp\u003ELooking forward to our call, {{invitee_first_name}}.\u003C/p\u003E"
                     }
+                  }
+                },
+                "Set a cancellation policy and hide the links": {
+                  "value": {
+                    "cancellation_policy": "Please cancel or reschedule at least 24 hours before the meeting.",
+                    "cancel_and_reschedule_links_enabled": false
+                  }
+                },
+                "Send from the no-reply address": {
+                  "value": {
+                    "reply_to": "no_reply"
                   }
                 }
               }
@@ -11129,7 +11514,10 @@
                         "cancellation_email": {
                           "subject": "Canceled: {{event_name}} with {{my_name}} on {{event_date}}",
                           "body": "\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EYour {{event_name}} with {{my_name}} at {{event_time}} on {{event_date}} has been canceled.\u003C/p\u003E"
-                        }
+                        },
+                        "cancellation_policy": null,
+                        "cancel_and_reschedule_links_enabled": true,
+                        "reply_to": "host"
                       }
                     }
                   }
@@ -11201,7 +11589,7 @@
             "personal_access_token": []
           }
         ],
-        "x-fern-ignore": true
+        "x-zapier-exclude": true
       }
     },
     "/user_holidays": {
@@ -15203,7 +15591,19 @@
               "$ref": "#/components/schemas/MeetingRecapAttendeesItem"
             },
             "description": "Meeting attendees derived from tracked-meeting participants. Same shape as meeting_recap webhook attendees.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              {
+                "host": true,
+                "user_name": "John Smith",
+                "user_email": "john@example.com"
+              },
+              {
+                "host": false,
+                "user_name": "Steve Johnson",
+                "user_email": "steve@example2.com"
+              }
+            ]
           },
           "summary_md": {
             "type": "string",
@@ -15313,7 +15713,19 @@
               "$ref": "#/components/schemas/MeetingRecapListItemAttendeesItem"
             },
             "description": "Meeting attendees derived from tracked-meeting participants. Same shape as meeting_recap webhook attendees.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              {
+                "host": true,
+                "user_name": "John Smith",
+                "user_email": "john@example.com"
+              },
+              {
+                "host": false,
+                "user_name": "Steve Johnson",
+                "user_email": "steve@example2.com"
+              }
+            ]
           },
           "transcript": {
             "type": "string",
@@ -15418,7 +15830,13 @@
               "type": "integer"
             },
             "description": "Array of duration options. Always null for adhoc event types.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              13,
+              15,
+              720
+            ]
           },
           "start_time_increment": {
             "type": "integer",
@@ -15435,6 +15853,40 @@
             "type": "integer",
             "description": "Minutes blocked after each meeting. 0 means no buffer.",
             "example": 15
+          },
+          "period_type": {
+            "$ref": "#/components/schemas/EventTypePeriodType"
+          },
+          "max_booking_time": {
+            "type": "integer",
+            "description": "How far in the future invitees can book, in minutes. Applies when \u0060period_type\u0060 is \u0060moving\u0060 or \u0060available_moving\u0060. \u0060null\u0060 when \u0060period_type\u0060 is \u0060fixed\u0060 or \u0060unlimited\u0060. Only Update Event Type returns this field.",
+            "nullable": true,
+            "example": 43200
+          },
+          "start_date": {
+            "type": "string",
+            "description": "The first date that invitees can book when \u0060period_type\u0060 is \u0060fixed\u0060.\nFormat: \u0060YYYY-MM-DD\u0060.\n\u0060null\u0060 when \u0060period_type\u0060 is not \u0060fixed\u0060. Only Update Event Type returns this field.",
+            "format": "date",
+            "nullable": true,
+            "example": "2027-03-01"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "The last date that invitees can book when \u0060period_type\u0060 is \u0060fixed\u0060.\nFormat: \u0060YYYY-MM-DD\u0060.\n\u0060null\u0060 when \u0060period_type\u0060 is not \u0060fixed\u0060. Only Update Event Type returns this field.",
+            "format": "date",
+            "nullable": true,
+            "example": "2027-03-15"
+          },
+          "min_booking_time": {
+            "type": "integer",
+            "description": "Minimum notice, in seconds. Invitees cannot book a meeting that starts sooner than this. 0 when there is no minimum notice. Applies to every \u0060period_type\u0060. Only Update Event Type returns this field.",
+            "example": 14400
+          },
+          "locked_timezone": {
+            "type": "string",
+            "description": "The IANA time zone that invitees see times in, for example \u0060America/Los_Angeles\u0060. \u0060null\u0060 when invitees see times in their own time zone. Only Update Event Type returns this field.",
+            "nullable": true,
+            "example": "America/Los_Angeles"
           },
           "internal_note": {
             "type": "string",
@@ -15686,7 +16138,13 @@
               "type": "integer"
             },
             "description": "Array of duration options. Always null for adhoc event types.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              13,
+              15,
+              720
+            ]
           },
           "kind": {
             "$ref": "#/components/schemas/EventTypePayloadKind"
@@ -15935,7 +16393,10 @@
           "confirmation_type",
           "confirmation_email",
           "calendar_invitation",
-          "cancellation_email"
+          "cancellation_email",
+          "cancellation_policy",
+          "cancel_and_reschedule_links_enabled",
+          "reply_to"
         ],
         "type": "object",
         "properties": {
@@ -15965,11 +16426,24 @@
           },
           "cancellation_email": {
             "$ref": "#/components/schemas/EventTypeNotificationSettingsCancellationEmail"
+          },
+          "cancellation_policy": {
+            "type": "string",
+            "description": "The cancellation policy, in plain text. Calendly shows it to invitees above the cancel and reschedule links. Calendly does not enforce the policy. \u0060null\u0060 if the Event Type has no policy, or if the saved policy is empty or has only whitespace. The default is \u0060null\u0060. If the plan of the organization owner does not include cancellation policies, Calendly does not show the policy.",
+            "nullable": true,
+            "example": "Please cancel or reschedule at least 24 hours before the meeting."
+          },
+          "cancel_and_reschedule_links_enabled": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 if the confirmation email, the email reminders, and the calendar event description include links that the invitee can use to cancel or reschedule the event. \u0060false\u0060 hides the links. Invitees can still cancel or reschedule in other ways. The default is \u0060true\u0060. If the plan of the organization owner does not include cancellation policies, Calendly shows the links even when this value is \u0060false\u0060.",
+            "example": true
+          },
+          "reply_to": {
+            "$ref": "#/components/schemas/EventTypeNotificationSettingsReplyTo"
           }
         },
         "additionalProperties": false,
-        "description": "The notifications that Calendly sends to invitees of an Event Type. These are the reminders, the follow-up email, the booking confirmation, and the cancellation email.",
-        "x-fern-ignore": true
+        "description": "The notifications that Calendly sends to invitees of an Event Type. These are the reminders, the follow-up email, the booking confirmation, and the cancellation email. The settings also include the cancellation policy, the cancel and reschedule links, and the reply address of those notifications."
       },
       "EventTypeReminderTiming": {
         "title": "EventTypeReminderTiming",
@@ -15990,8 +16464,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "When Calendly sends a reminder, before the event starts.",
-        "x-fern-ignore": true
+        "description": "When Calendly sends a reminder, before the event starts."
       },
       "EventTypeFollowUpTiming": {
         "title": "EventTypeFollowUpTiming",
@@ -16012,8 +16485,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "When Calendly sends the follow-up, after the event ends.",
-        "x-fern-ignore": true
+        "description": "When Calendly sends the follow-up, after the event ends."
       },
       "UpdateEventTypeNotificationSettingsRequest": {
         "title": "UpdateEventTypeNotificationSettingsRequest",
@@ -16040,11 +16512,24 @@
           },
           "cancellation_email": {
             "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequestCancellationEmail"
+          },
+          "cancellation_policy": {
+            "type": "string",
+            "description": "The cancellation policy, in plain text. The maximum is 1,024 characters. Calendly shows it to invitees above the cancel and reschedule links. Calendly does not enforce the policy. \u0060null\u0060 removes the policy. \u0060\u0022\u0022\u0060 and text with only whitespace are not allowed. A policy that is different from the saved policy needs cancellation policies on the plan of the organization owner.",
+            "nullable": true,
+            "example": "Please cancel or reschedule at least 24 hours before the meeting."
+          },
+          "cancel_and_reschedule_links_enabled": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 to include links to cancel and reschedule the event in the confirmation email, the email reminders, and the calendar event description. \u0060false\u0060 to hide the links. Invitees can still cancel or reschedule in other ways. Turning off the links needs cancellation policies on the plan of the organization owner. \u0060null\u0060 is not allowed.",
+            "example": false
+          },
+          "reply_to": {
+            "$ref": "#/components/schemas/UpdateEventTypeNotificationSettingsRequestReplyTo"
           }
         },
         "additionalProperties": false,
-        "description": "The notification settings to change. Send at least one field. Each nested object that you send must include at least one property. Omitted fields, and omitted properties of a nested object, do not change. Other fields return 400 with the code \u0060unknown_field\u0060.",
-        "x-fern-ignore": true
+        "description": "The notification settings to change. Send at least one field. Each nested object that you send must include at least one property. Omitted fields, and omitted properties of a nested object, do not change. Other fields return 400 with the code \u0060unknown_field\u0060."
       },
       "Profile": {
         "title": "Profile",
@@ -16234,17 +16719,17 @@
           "external_id": {
             "type": "string",
             "description": "the id provided from the calendar provider for this calendar event.",
-            "example": "8suu9k3hj00mni03ss12ba0ce0",
-            "deprecated": true
+            "deprecated": true,
+            "example": "8suu9k3hj00mni03ss12ba0ce0"
           }
         },
         "description": "Information about the calendar event from the calendar provider.",
         "nullable": true,
+        "deprecated": true,
         "example": {
           "kind": "google",
           "external_id": "8suu9k3hj00mni03ss12ba0ce0"
-        },
-        "deprecated": true
+        }
       },
       "CalendarEvent": {
         "title": "CalendarEvent",
@@ -16275,13 +16760,13 @@
         },
         "description": "Information about an external calendar event",
         "nullable": true,
+        "x-fern-ignore": true,
         "example": {
           "kind": "scheduled_event",
           "event": "https://api.calendly.com/scheduled_events/AAAAAAAAAAAAAAAA",
           "external_id": "8suu9k3hj00mni03ss12ba0ce0",
           "calendar_account_kind": "google"
-        },
-        "x-fern-ignore": true
+        }
       },
       "ReservedEvent": {
         "title": "ReservedEvent",
@@ -16313,12 +16798,12 @@
         },
         "description": "A reserved event acts as a placeholder on a users calendar to prevent double bookings for things like meeting polls.",
         "nullable": true,
+        "x-fern-ignore": true,
         "example": {
           "uri": "https://api.calendly.com/reserved_events/AAAAAAAAAAAAAAAA",
           "start_time": "2023-03-15T14:00:00Z",
           "end_time": "2023-03-15T14:30:00Z"
-        },
-        "x-fern-ignore": true
+        }
       },
       "Cancellation": {
         "required": [
@@ -16613,6 +17098,7 @@
           }
         },
         "description": "An individual who has met with a Calendly member recently",
+        "x-fern-ignore": true,
         "example": {
           "email": "test@example.com",
           "event_start_time": "2023-06-19T14:30:00.000000Z",
@@ -16622,8 +17108,7 @@
           "timezone": "America/New_York",
           "time_notation": "12h",
           "locale": "en"
-        },
-        "x-fern-ignore": true
+        }
       },
       "Guest": {
         "title": "Guest",
@@ -17869,6 +18354,7 @@
           }
         },
         "description": "A configuration for a Poll event type",
+        "x-fern-ignore": true,
         "example": {
           "created_at": "2022-07-10T00:00:00.000000Z",
           "custom_questions": [],
@@ -17912,8 +18398,7 @@
           "timezone": "UTC",
           "updated_at": "2022-07-10T00:00:00.000000Z",
           "votes_visible": false
-        },
-        "x-fern-ignore": true
+        }
       },
       "Spot": {
         "type": "object",
@@ -17929,12 +18414,12 @@
           }
         },
         "description": "A spot offered for an AdhocEventType",
+        "x-fern-ignore": true,
         "example": {
           "end": "2022-07-10T01:30:00.000000Z",
           "high_priority": false,
           "start": "2022-07-10T01:00:00.000000Z"
-        },
-        "x-fern-ignore": true
+        }
       },
       "LocationConfiguration": {
         "title": "LocationConfiguration",
@@ -18267,6 +18752,77 @@
           "wday": "sunday"
         }
       },
+      "UserCalendarSyncSettings": {
+        "title": "UserCalendarSyncSettings",
+        "required": [
+          "uri",
+          "user",
+          "include_buffers",
+          "destination_calendar"
+        ],
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": "string",
+            "description": "The canonical URI of these calendar sync settings.",
+            "example": "https://api.calendly.com/users/AAAAAAAAAAAAAAAA/calendar_sync_settings",
+            "x-client-original-format": "uri"
+          },
+          "user": {
+            "type": "string",
+            "description": "The URI of the user these settings belong to.",
+            "example": "https://api.calendly.com/users/AAAAAAAAAAAAAAAA",
+            "x-client-original-format": "uri"
+          },
+          "include_buffers": {
+            "type": "boolean",
+            "description": "When \u0060true\u0060, buffers set on the user\u0027s Event Types are added to \u0060destination_calendar\u0060 as separate events. Applies to meetings that are booked or rescheduled after the setting changes. Calendly does not update existing meetings. Event Type buffers apply in Calendly either way.",
+            "example": true
+          },
+          "destination_calendar": {
+            "$ref": "#/components/schemas/DestinationCalendar"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Settings for how Calendly writes to the user\u0027s destination calendar.",
+        "x-fern-ignore": true
+      },
+      "DestinationCalendar": {
+        "title": "DestinationCalendar",
+        "required": [
+          "calendar_account_kind",
+          "account_email",
+          "name",
+          "supports_buffers"
+        ],
+        "type": "object",
+        "properties": {
+          "calendar_account_kind": {
+            "$ref": "#/components/schemas/DestinationCalendarCalendarAccountKind"
+          },
+          "account_email": {
+            "type": "string",
+            "description": "Email address of the connected calendar account.",
+            "example": "pat@example.com",
+            "x-client-original-format": "email"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the calendar within that account. \u0060null\u0060 when the calendar provider has no name for it.",
+            "nullable": true,
+            "example": "pat@example.com"
+          },
+          "supports_buffers": {
+            "type": "boolean",
+            "description": "Whether Calendly can add buffer events to this calendar. \u0060false\u0060 for \u0060outlook_desktop\u0060, \u0060true\u0060 for all other providers. When \u0060false\u0060, \u0060include_buffers\u0060 has no effect on this calendar.",
+            "example": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The calendar Calendly adds events to, which these settings apply to. Shown in the product as \u0022Calendar to add events to\u0022. \u0060null\u0060 when the user has not selected one.",
+        "nullable": true,
+        "x-fern-ignore": true
+      },
       "UserMeetingLimits": {
         "title": "UserMeetingLimits",
         "required": [
@@ -18303,6 +18859,42 @@
         },
         "additionalProperties": false,
         "description": "Host-level meeting limits for a user across all of their Event Types."
+      },
+      "EventTypeMeetingLimits": {
+        "title": "EventTypeMeetingLimits",
+        "required": [
+          "event_type",
+          "daily_limit",
+          "weekly_limit",
+          "monthly_limit"
+        ],
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "description": "URI of the Event Type these limits belong to.",
+            "example": "https://api.calendly.com/event_types/AAAAAAAAAAAAAAAA",
+            "x-client-original-format": "uri"
+          },
+          "daily_limit": {
+            "type": "integer",
+            "description": "Most times this Event Type can be booked in a day. \u0060null\u0060 when no daily limit is set. A set value is a whole number from 1 to 9999.",
+            "nullable": true,
+            "example": 2
+          },
+          "weekly_limit": {
+            "type": "integer",
+            "description": "Most times this Event Type can be booked in a week. \u0060null\u0060 when no weekly limit is set. A set value is a whole number from 1 to 9999.",
+            "nullable": true
+          },
+          "monthly_limit": {
+            "type": "integer",
+            "description": "Most times this Event Type can be booked in a month. \u0060null\u0060 when no monthly limit is set. A set value is a whole number from 1 to 9999.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Meeting limits on one Event Type."
       },
       "UserHolidaySet": {
         "title": "UserHolidaySet",
@@ -21013,6 +21605,27 @@
           }
         }
       },
+      "ServiceUnavailableResponse": {
+        "required": [
+          "title",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/ServiceUnavailableTitle"
+          },
+          "message": {
+            "$ref": "#/components/schemas/TheServiceIsTemporarilyUnavailableTryTheRequestAgainLaterMessage"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorResponseDetailsItem"
+            }
+          }
+        }
+      },
       "AlreadyExistsResponse": {
         "required": [
           "title",
@@ -21254,6 +21867,23 @@
           }
         }
       },
+      "UpdateEventTypeMeetingLimitsAndScopesForbiddenResponse": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/InsufficientScopeError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "title",
+          "mapping": {
+            "Permission Denied": "#/components/schemas/UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseOneOf1",
+            "Insufficient scope": "#/components/schemas/InsufficientScopeError"
+          }
+        }
+      },
       "WebhookPayloadPayload": {
         "oneOf": [
           {
@@ -21481,7 +22111,7 @@
           },
           "body": {
             "type": "string",
-            "description": "The body of the reminder email, in HTML. Can contain template variables. The cancel and reschedule links and the cancellation policy appear below this text when the Event Type includes cancel and reschedule links. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThis is a friendly reminder that your {{event_name}} with {{my_name}} is at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E\u0060. For an Event Type with a \u0060pooling_type\u0060, the default uses \u0060{{team_member_name}}\u0060 in place of \u0060{{my_name}}\u0060. If your plan does not include custom notification text, Calendly sends the default text."
+            "description": "The body of the reminder email, in HTML. Can contain template variables. The \u0060cancellation_policy\u0060 appears below this text when it is not \u0060null\u0060. The cancel and reschedule links appear below this text when \u0060cancel_and_reschedule_links_enabled\u0060 is \u0060true\u0060. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThis is a friendly reminder that your {{event_name}} with {{my_name}} is at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003E{{location}}\u003C/p\u003E\u003Cp\u003E{{event_description}}\u003C/p\u003E\u003Cp\u003E{{questions_and_answers}}\u003C/p\u003E\u0060. For an Event Type with a \u0060pooling_type\u0060, the default uses \u0060{{team_member_name}}\u0060 in place of \u0060{{my_name}}\u0060. If your plan does not include custom notification text, Calendly sends the default text."
           },
           "timings": {
             "maxItems": 3,
@@ -21544,7 +22174,7 @@
           },
           "body": {
             "type": "string",
-            "description": "The body of the follow-up email, in HTML. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThank you for attending {{event_name}} at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003EPlease respond to this email with any feedback or additional requests.\u003C/p\u003E\u0060. If the body is the default and the Event Type sends emails from a no-reply address, Calendly leaves out the last paragraph. If your plan does not include custom notification text, Calendly sends the default text."
+            "description": "The body of the follow-up email, in HTML. Can contain template variables. The default text is in the Event Type\u0027s \u0060locale\u0060. The English default is \u0060\u003Cp\u003EHi {{invitee_full_name}},\u003C/p\u003E\u003Cp\u003EThank you for attending {{event_name}} at {{event_time}} on {{event_date}}.\u003C/p\u003E\u003Cp\u003EPlease respond to this email with any feedback or additional requests.\u003C/p\u003E\u0060. If \u0060reply_to\u0060 is \u0060no_reply\u0060, the default body does not have the last paragraph. If your plan does not include custom notification text, Calendly sends the default text."
           },
           "timings": {
             "maxItems": 1,
@@ -21693,7 +22323,7 @@
           "body": {
             "minLength": 1,
             "type": "string",
-            "description": "The body of the follow-up email, in HTML. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text.",
+            "description": "The body of the follow-up email, in HTML. Can contain template variables. \u0060\u0022\u0022\u0060 is not allowed. \u0060null\u0060 restores the default text. The default body for \u0060host\u0060 and the default body for \u0060no_reply\u0060 also restore the default text. The response and GET return the default body for the saved \u0060reply_to\u0060.",
             "nullable": true
           },
           "timings": {
@@ -23617,6 +24247,43 @@
           "after_buffer": {
             "$ref": "#/components/schemas/UpdateEventTypeRequestAfterBuffer"
           },
+          "period_type": {
+            "$ref": "#/components/schemas/UpdateEventTypeRequestPeriodType"
+          },
+          "max_booking_time": {
+            "multipleOf": 1440,
+            "maximum": 2147483520,
+            "minimum": 1440,
+            "type": "integer",
+            "description": "How far in the future invitees can book, in minutes. A whole number of days (a multiple of 1440), from 1440 to 2147483520. For example, 43200 is 30 days. Send only when \u0060period_type\u0060 is \u0060moving\u0060 or \u0060available_moving\u0060 after the update. If you change \u0060period_type\u0060 to \u0060moving\u0060 or \u0060available_moving\u0060, you must send this field. Otherwise, when omitted, the current value is kept. If you change \u0060period_type\u0060 to \u0060fixed\u0060 or \u0060unlimited\u0060, the response returns \u0060null\u0060 for this field.",
+            "example": 43200
+          },
+          "start_date": {
+            "type": "string",
+            "description": "The first date that invitees can book. Format \u0060YYYY-MM-DD\u0060. On or before \u0060end_date\u0060. Past dates are allowed. Send only when \u0060period_type\u0060 is \u0060fixed\u0060 after the update. If you change \u0060period_type\u0060 to \u0060fixed\u0060, you must send this field. Otherwise, when omitted, the current value is kept. If you change \u0060period_type\u0060 from \u0060fixed\u0060 to another type, the response returns \u0060null\u0060 for this field.",
+            "format": "date",
+            "example": "2027-03-01"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "The last date that invitees can book. Format \u0060YYYY-MM-DD\u0060. On or after \u0060start_date\u0060. Past dates are allowed. Send only when \u0060period_type\u0060 is \u0060fixed\u0060 after the update. If you change \u0060period_type\u0060 to \u0060fixed\u0060, you must send this field. Otherwise, when omitted, the current value is kept. If you change \u0060period_type\u0060 from \u0060fixed\u0060 to another type, the response returns \u0060null\u0060 for this field.",
+            "format": "date",
+            "example": "2027-03-15"
+          },
+          "min_booking_time": {
+            "multipleOf": 60,
+            "maximum": 31556940,
+            "minimum": 0,
+            "type": "integer",
+            "description": "Minimum notice, in seconds. Invitees cannot book a meeting that starts sooner than this. A whole number of minutes (a multiple of 60), from 0 to 31556940 (about one year). For example, 14400 is 4 hours. 0 removes the minimum notice. Applies to every \u0060period_type\u0060. When omitted, the current value is kept.",
+            "example": 14400
+          },
+          "locked_timezone": {
+            "type": "string",
+            "description": "The IANA time zone that invitees see times in, for example \u0060America/Los_Angeles\u0060. \u0060null\u0060 lets invitees see times in their own time zone. Changes only what invitees see. It does not change the host\u0027s time zone or an availability schedule. When omitted, the current value is kept.",
+            "nullable": true,
+            "example": "America/Los_Angeles"
+          },
           "locale": {
             "$ref": "#/components/schemas/UpdateEventTypeRequestLocale"
           },
@@ -24176,7 +24843,13 @@
               "minimum": 1,
               "type": "integer"
             },
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              13,
+              15,
+              720
+            ]
           },
           "period_type": {
             "$ref": "#/components/schemas/UpdateShareRequestPeriodType"
@@ -24539,6 +25212,33 @@
           }
         }
       },
+      "UpdateEventTypeMeetingLimitsRequest": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "daily_limit": {
+            "maximum": 9999,
+            "minimum": 1,
+            "type": "integer",
+            "description": "New daily limit, a whole number from 1 to 9999. \u0060null\u0060 removes the daily limit. Omit to leave it unchanged.",
+            "nullable": true
+          },
+          "weekly_limit": {
+            "maximum": 9999,
+            "minimum": 1,
+            "type": "integer",
+            "description": "New weekly limit, a whole number from 1 to 9999. \u0060null\u0060 removes the weekly limit. Omit to leave it unchanged.",
+            "nullable": true
+          },
+          "monthly_limit": {
+            "maximum": 9999,
+            "minimum": 1,
+            "type": "integer",
+            "description": "New monthly limit, a whole number from 1 to 9999. \u0060null\u0060 removes the monthly limit. Omit to leave it unchanged.",
+            "nullable": true
+          }
+        }
+      },
       "ListTeams200Response": {
         "required": [
           "collection",
@@ -24857,6 +25557,19 @@
             "$ref": "#/components/schemas/User"
           }
         },
+        "description": "Service response"
+      },
+      "GetUserCalendarSyncSettings200Response": {
+        "required": [
+          "resource"
+        ],
+        "type": "object",
+        "properties": {
+          "resource": {
+            "$ref": "#/components/schemas/UserCalendarSyncSettings"
+          }
+        },
+        "additionalProperties": false,
         "description": "Service response"
       },
       "GetScheduledEventInvitees200Response": {
@@ -25293,6 +26006,31 @@
           }
         }
       },
+      "ListEventTypeMeetingLimits200Response": {
+        "required": [
+          "collection"
+        ],
+        "type": "object",
+        "properties": {
+          "collection": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventTypeMeetingLimits"
+            }
+          }
+        }
+      },
+      "UpdateEventTypeMeetingLimits200Response": {
+        "required": [
+          "resource"
+        ],
+        "type": "object",
+        "properties": {
+          "resource": {
+            "$ref": "#/components/schemas/EventTypeMeetingLimits"
+          }
+        }
+      },
       "GetTeam200Response": {
         "required": [
           "resource"
@@ -25623,6 +26361,27 @@
           },
           "message": {
             "$ref": "#/components/schemas/UpdateEventTypeAndScopesForbiddenResponseOneOf1Message"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorResponseDetailsItem"
+            }
+          }
+        }
+      },
+      "UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseOneOf1": {
+        "required": [
+          "title",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/components/schemas/PermissionDeniedTitle"
+          },
+          "message": {
+            "$ref": "#/components/schemas/UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseOneOf1Message"
           },
           "details": {
             "type": "array",
@@ -26205,8 +26964,8 @@
           "uri": {
             "type": "string",
             "description": "Deprecated. Use \u0060user_availability_schedule\u0060. The API ignores this field on the request.",
-            "example": "https://api.calendly.com/user_availability_schedules/AAAAAAAAAAAAAAAA",
             "deprecated": true,
+            "example": "https://api.calendly.com/user_availability_schedules/AAAAAAAAAAAAAAAA",
             "x-client-original-format": "uri"
           },
           "rules": {
@@ -26816,6 +27575,39 @@
           ]
         }
       },
+      "EventTypePeriodType": {
+        "enum": [
+          "available_moving",
+          "moving",
+          "fixed",
+          "unlimited"
+        ],
+        "type": "string",
+        "description": "How the date range for bookings is calculated:\n- \u0060fixed\u0060: invitees can book only between \u0060start_date\u0060 and \u0060end_date\u0060.\n- \u0060moving\u0060: invitees can book within a rolling window. Use \u0060max_booking_time\u0060 to set the length of the window in minutes. Every calendar day counts toward the window.\n- \u0060available_moving\u0060: invitees can book within a rolling window. Use \u0060max_booking_time\u0060 to set the length of the window in minutes. Only Monday through Friday count toward the window; weekends are excluded.\n- \u0060unlimited\u0060: invitees can book with no date range limit.\n\n[Shares](/api-docs/calendly-api/shares/create-share) use the same values. Only Update Event Type returns this field.",
+        "example": "available_moving",
+        "x-ms-enum": {
+          "name": "EventTypePeriodType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "available_moving",
+              "name": "AvailableMoving"
+            },
+            {
+              "value": "moving",
+              "name": "Moving"
+            },
+            {
+              "value": "fixed",
+              "name": "FixedValue"
+            },
+            {
+              "value": "unlimited",
+              "name": "Unlimited"
+            }
+          ]
+        }
+      },
       "EventTypeKind": {
         "enum": [
           "solo",
@@ -27115,6 +27907,29 @@
           ]
         }
       },
+      "EventTypeNotificationSettingsReplyTo": {
+        "enum": [
+          "host",
+          "no_reply"
+        ],
+        "type": "string",
+        "description": "Where invitee replies to Calendly emails go. The default is \u0060host\u0060.\n- \u0060host\u0060: The emails show the host\u0027s name. Replies go to the email address of each host of the event.\n- \u0060no_reply\u0060: The emails come from a Calendly no-reply address. Replies do not reach the host.",
+        "example": "host",
+        "x-ms-enum": {
+          "name": "EventTypeNotificationSettingsReplyTo",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "host",
+              "name": "Host"
+            },
+            {
+              "value": "no_reply",
+              "name": "NoReply"
+            }
+          ]
+        }
+      },
       "EventTypeReminderTimingUnit": {
         "enum": [
           "minutes",
@@ -27193,6 +28008,29 @@
           ]
         }
       },
+      "UpdateEventTypeNotificationSettingsRequestReplyTo": {
+        "enum": [
+          "host",
+          "no_reply"
+        ],
+        "type": "string",
+        "description": "Where invitee replies to Calendly emails go. \u0060null\u0060 is not allowed.\n- \u0060host\u0060: The emails show the host\u0027s name. Replies go to the email address of each host of the event.\n- \u0060no_reply\u0060: The emails come from a Calendly no-reply address. Replies do not reach the host.",
+        "example": "no_reply",
+        "x-ms-enum": {
+          "name": "UpdateEventTypeNotificationSettingsRequestReplyTo",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "host",
+              "name": "Host"
+            },
+            {
+              "value": "no_reply",
+              "name": "NoReply"
+            }
+          ]
+        }
+      },
       "ProfileType": {
         "enum": [
           "User",
@@ -27234,8 +28072,8 @@
         ],
         "type": "string",
         "description": "Indicates the calendar provider the event belongs to.",
-        "example": "google",
         "deprecated": true,
+        "example": "google",
         "x-ms-enum": {
           "name": "LegacyCalendarEventKind",
           "modelAsString": false,
@@ -28239,6 +29077,44 @@
             {
               "value": "saturday",
               "name": "Saturday"
+            }
+          ]
+        }
+      },
+      "DestinationCalendarCalendarAccountKind": {
+        "enum": [
+          "exchange",
+          "google",
+          "icloud",
+          "outlook",
+          "outlook_desktop"
+        ],
+        "type": "string",
+        "description": "The kind of calendar account:\n- \u0060exchange\u0060: an Exchange calendar on Exchange Server.\n- \u0060google\u0060: a Google Calendar.\n- \u0060icloud\u0060: an iCloud Calendar.\n- \u0060outlook\u0060: an Outlook calendar for an Office 365 or Outlook.com account.\n- \u0060outlook_desktop\u0060: an Outlook calendar that connects through the Calendly Outlook plug-in for Windows.",
+        "example": "google",
+        "x-ms-enum": {
+          "name": "DestinationCalendarCalendarAccountKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "exchange",
+              "name": "Exchange"
+            },
+            {
+              "value": "google",
+              "name": "Google"
+            },
+            {
+              "value": "icloud",
+              "name": "Icloud"
+            },
+            {
+              "value": "outlook",
+              "name": "Outlook"
+            },
+            {
+              "value": "outlook_desktop",
+              "name": "OutlookDesktop"
             }
           ]
         }
@@ -29510,6 +30386,40 @@
           ]
         }
       },
+      "ServiceUnavailableTitle": {
+        "enum": [
+          "Service Unavailable"
+        ],
+        "type": "string",
+        "x-fern-type-name": "ServiceUnavailableErrorTitle",
+        "x-ms-enum": {
+          "name": "ServiceUnavailableTitle",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "Service Unavailable",
+              "name": "ServiceUnavailable"
+            }
+          ]
+        }
+      },
+      "TheServiceIsTemporarilyUnavailableTryTheRequestAgainLaterMessage": {
+        "enum": [
+          "The service is temporarily unavailable. Try the request again later."
+        ],
+        "type": "string",
+        "x-fern-type-name": "ServiceUnavailableErrorMessage",
+        "x-ms-enum": {
+          "name": "TheServiceIsTemporarilyUnavailableTryTheRequestAgainLaterMessage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "The service is temporarily unavailable. Try the request again later.",
+              "name": "TheServiceIsTemporarilyUnavailableTryTheRequestAgainLater"
+            }
+          ]
+        }
+      },
       "AlreadyExistsTitle": {
         "enum": [
           "Already Exists"
@@ -30170,6 +31080,39 @@
         "description": "Minutes blocked after each meeting. One of 0, 5, 10, 15, 30, 45, 60, 90, 120, 150, or 180. When omitted, the current value is kept.",
         "example": 15
       },
+      "UpdateEventTypeRequestPeriodType": {
+        "enum": [
+          "available_moving",
+          "moving",
+          "fixed",
+          "unlimited"
+        ],
+        "type": "string",
+        "description": "How the date range for bookings is calculated:\n- \u0060fixed\u0060: invitees can book only between \u0060start_date\u0060 and \u0060end_date\u0060. Also send \u0060start_date\u0060 and \u0060end_date\u0060 when you change to \u0060fixed\u0060.\n- \u0060moving\u0060: invitees can book within a rolling window of calendar days. Also send \u0060max_booking_time\u0060 when you change to \u0060moving\u0060.\n- \u0060available_moving\u0060: invitees can book within a rolling window of weekdays (Monday through Friday). Also send \u0060max_booking_time\u0060 when you change to \u0060available_moving\u0060.\n- \u0060unlimited\u0060: invitees can book with no date range limit.\n\nWhen omitted, the current value is kept.",
+        "example": "available_moving",
+        "x-ms-enum": {
+          "name": "UpdateEventTypeRequestPeriodType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "available_moving",
+              "name": "AvailableMoving"
+            },
+            {
+              "value": "moving",
+              "name": "Moving"
+            },
+            {
+              "value": "fixed",
+              "name": "FixedValue"
+            },
+            {
+              "value": "unlimited",
+              "name": "Unlimited"
+            }
+          ]
+        }
+      },
       "UpdateEventTypeRequestLocale": {
         "enum": [
           "de",
@@ -30547,6 +31490,27 @@
         "type": "string",
         "x-ms-enum": {
           "name": "UpdateEventTypeAndScopesForbiddenResponseOneOf1Message",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "You do not have permission to access this resource.",
+              "name": "YouDoNotHavePermissionToAccessThisResource"
+            },
+            {
+              "value": "You do not have permission to change some fields on this event type.",
+              "name": "YouDoNotHavePermissionToChangeSomeFieldsOnThisEventType"
+            }
+          ]
+        }
+      },
+      "UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseOneOf1Message": {
+        "enum": [
+          "You do not have permission to access this resource.",
+          "You do not have permission to change some fields on this event type."
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseOneOf1Message",
           "modelAsString": false,
           "values": [
             {
@@ -32357,6 +33321,78 @@
         },
         "x-client-original-error-schema": {
           "$ref": "#/components/schemas/OneOffEventsAndScopesForbiddenResponse"
+        }
+      },
+      "UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseError": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "enum": [
+              "Permission Denied",
+              "Insufficient scope"
+            ],
+            "x-ms-enum": {
+              "name": "Title",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "Permission Denied",
+                  "name": "PermissionDenied"
+                },
+                {
+                  "value": "Insufficient scope",
+                  "name": "InsufficientScope"
+                }
+              ]
+            }
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "You do not have permission to access this resource.",
+              "You do not have permission to change some fields on this event type.",
+              "This operation requires the scopes listed in the \u0027required_scopes\u0027 array."
+            ],
+            "x-ms-enum": {
+              "name": "Message",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "You do not have permission to access this resource.",
+                  "name": "YouDoNotHavePermissionToAccessThisResource"
+                },
+                {
+                  "value": "You do not have permission to change some fields on this event type.",
+                  "name": "YouDoNotHavePermissionToChangeSomeFieldsOnThisEventType"
+                },
+                {
+                  "value": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                  "name": "ThisOperationRequiresTheScopesListedInTheApostropheRequiredScopesApostropheArrayDot"
+                }
+              ]
+            }
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorResponseDetailsItem"
+            }
+          },
+          "required_scopes": {
+            "type": "array",
+            "items": {
+              "pattern": "^[a-z_]\u002B:(read|write)$",
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "message",
+          "title"
+        ],
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/UpdateEventTypeMeetingLimitsAndScopesForbiddenResponse"
         }
       },
       "LocationsAndScopesForbiddenResponseError": {
@@ -34205,6 +35241,25 @@
           }
         }
       },
+      "SERVICE_UNAVAILABLE": {
+        "description": "Service unavailable. Try the request again later.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ServiceUnavailableResponse"
+            },
+            "examples": {
+              "Service unavailable": {
+                "value": {
+                  "title": "Service Unavailable",
+                  "message": "The service is temporarily unavailable. Try the request again later."
+                }
+              }
+            }
+          }
+        },
+        "x-fern-ignore": true
+      },
       "ALREADY_EXISTS": {
         "description": "Attempt to create a resource that already exists",
         "content": {
@@ -34572,6 +35627,66 @@
                   ]
                 }
               },
+              "Booking window field missing for period_type": {
+                "value": {
+                  "title": "Invalid Argument",
+                  "message": "The supplied parameters are invalid.",
+                  "details": [
+                    {
+                      "parameter": "max_booking_time",
+                      "message": "max_booking_time is required when period_type is \u0027moving\u0027 or \u0027available_moving\u0027"
+                    }
+                  ]
+                }
+              },
+              "Booking window field does not fit period_type": {
+                "value": {
+                  "title": "Invalid Argument",
+                  "message": "The supplied parameters are invalid.",
+                  "details": [
+                    {
+                      "parameter": "max_booking_time",
+                      "message": "max_booking_time applies only when period_type is \u0027moving\u0027 or \u0027available_moving\u0027"
+                    }
+                  ]
+                }
+              },
+              "Start date after end date": {
+                "value": {
+                  "title": "Invalid Argument",
+                  "message": "The supplied parameters are invalid.",
+                  "details": [
+                    {
+                      "parameter": "start_date",
+                      "message": "start_date must be before or on the same day as end_date"
+                    }
+                  ]
+                }
+              },
+              "Invalid time zone": {
+                "value": {
+                  "title": "Invalid Argument",
+                  "message": "The supplied parameters are invalid.",
+                  "details": [
+                    {
+                      "parameter": "locked_timezone",
+                      "message": "must be a valid IANA time zone or null"
+                    }
+                  ]
+                }
+              },
+              "Booking rule on a one-off event type": {
+                "value": {
+                  "title": "Invalid Argument",
+                  "message": "The supplied parameters are invalid.",
+                  "details": [
+                    {
+                      "parameter": "locked_timezone",
+                      "message": "locked_timezone cannot be set on a one-off event type"
+                    }
+                  ]
+                }
+              },
               "Field cannot change after booking": {
                 "value": {
                   "title": "Invalid Argument",
@@ -34720,6 +35835,46 @@
                   "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
                   "required_scopes": [
                     "event_types:write"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "UPDATE_EVENT_TYPE_MEETING_LIMITS_AND_SCOPES_FORBIDDEN": {
+        "description": "Permission denied or insufficient scope.\n\n* \u0060field_locked\u0060: an admin locked the limits on this admin-managed Event Type. The response has one entry in \u0060details\u0060 for each limit that you tried to change. A limit sent with its current value is not reported.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateEventTypeMeetingLimitsAndScopesForbiddenResponse"
+            },
+            "examples": {
+              "Caller does not have access": {
+                "value": {
+                  "title": "Permission Denied",
+                  "message": "You do not have permission to access this resource."
+                }
+              },
+              "Limits are locked by an admin": {
+                "value": {
+                  "title": "Permission Denied",
+                  "message": "You do not have permission to change some fields on this event type.",
+                  "details": [
+                    {
+                      "parameter": "daily_limit",
+                      "message": "\u0060daily_limit\u0060 is locked by your admin. Remove \u0060daily_limit\u0060 from the request, or ask your admin to change it.",
+                      "code": "field_locked"
+                    }
+                  ]
+                }
+              },
+              "Caller has insufficient scope": {
+                "value": {
+                  "title": "Insufficient scope",
+                  "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                  "required_scopes": [
+                    "availability:write"
                   ]
                 }
               }
@@ -35510,6 +36665,17 @@
         }
       }
     },
+    "ServiceUnavailableResponseAllOf2": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/components/schemas/ServiceUnavailableTitle"
+        },
+        "message": {
+          "$ref": "#/components/schemas/TheServiceIsTemporarilyUnavailableTryTheRequestAgainLaterMessage"
+        }
+      }
+    },
     "AlreadyExistsResponseAllOf2": {
       "type": "object",
       "properties": {
@@ -35573,6 +36739,17 @@
         },
         "message": {
           "$ref": "#/components/schemas/UpdateEventTypeAndScopesForbiddenResponseOneOf1AllOf2Message"
+        }
+      }
+    },
+    "UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseOneOf1AllOf2": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/components/schemas/PermissionDeniedTitle"
+        },
+        "message": {
+          "$ref": "#/components/schemas/UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseOneOf1AllOf2Message"
         }
       }
     },
@@ -35832,6 +37009,27 @@
       "type": "string",
       "x-ms-enum": {
         "name": "UpdateEventTypeAndScopesForbiddenResponseOneOf1AllOf2Message",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "You do not have permission to access this resource.",
+            "name": "YouDoNotHavePermissionToAccessThisResource"
+          },
+          {
+            "value": "You do not have permission to change some fields on this event type.",
+            "name": "YouDoNotHavePermissionToChangeSomeFieldsOnThisEventType"
+          }
+        ]
+      }
+    },
+    "UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseOneOf1AllOf2Message": {
+      "enum": [
+        "You do not have permission to access this resource.",
+        "You do not have permission to change some fields on this event type."
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "UpdateEventTypeMeetingLimitsAndScopesForbiddenResponseOneOf1AllOf2Message",
         "modelAsString": false,
         "values": [
           {

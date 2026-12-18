@@ -28,7 +28,7 @@ namespace Soenneker.Calendly.OpenApiClient.Models
             else if (parseNode.GetChildNode("timings") is { } nullNodeTimings && nullNodeTimings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Timings = null;
         }
 
-        /// <summary>The body of the follow-up email, in HTML. Can contain template variables. `&quot;&quot;` is not allowed. `null` restores the default text.</summary>
+        /// <summary>The body of the follow-up email, in HTML. Can contain template variables. `&quot;&quot;` is not allowed. `null` restores the default text. The default body for `host` and the default body for `no_reply` also restore the default text. The response and GET return the default body for the saved `reply_to`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }

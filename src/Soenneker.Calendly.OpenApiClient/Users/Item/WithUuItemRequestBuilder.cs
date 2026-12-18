@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Calendly.OpenApiClient.Models;
+using Soenneker.Calendly.OpenApiClient.Users.Item.Calendar_sync_settings;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,11 @@ namespace Soenneker.Calendly.OpenApiClient.Users.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithUuItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The calendar_sync_settings property</summary>
+        public global::Soenneker.Calendly.OpenApiClient.Users.Item.Calendar_sync_settings.Calendar_sync_settingsRequestBuilder Calendar_sync_settings
+        {
+            get => new global::Soenneker.Calendly.OpenApiClient.Users.Item.Calendar_sync_settings.Calendar_sync_settingsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Calendly.OpenApiClient.Users.Item.WithUuItemRequestBuilder"/> and sets the default values.
         /// </summary>
