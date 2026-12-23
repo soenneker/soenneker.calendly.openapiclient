@@ -1279,6 +1279,139 @@
           }
         ],
         "x-fern-ignore": true
+      },
+      "patch": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Update User Calendar Sync Settings",
+        "description": "Updates the calendar sync settings of a user. Turns adding Event Type buffers to the destination calendar on or off.\n\n\u0060uuid\u0060 must be the authenticated user or \u0060me\u0060. For any other user, the request returns 403.\n\n- The change applies to meetings booked or rescheduled afterward. Buffer events already on the calendar stay, and existing meetings do not get new ones.\n- Event Type buffer durations and scheduling protection do not change.\n- Setting the current value succeeds and returns the current state, except as described in the next bullet.\n- If \u0060destination_calendar.supports_buffers\u0060 is \u0060false\u0060, sending \u0060include_buffers: true\u0060 returns 400 and nothing is saved, even if the stored value is already \u0060true\u0060. Sending \u0060include_buffers: false\u0060 succeeds for every destination calendar.\n- If \u0060destination_calendar\u0060 is \u0060null\u0060, the value is saved and takes effect once the user selects a calendar to add events to.\n- If the user later changes their destination calendar, the setting applies to the new calendar.\n- \u0060destination_calendar\u0060, including \u0060supports_buffers\u0060, is read-only; sending it returns 400.\n\nEach of these errors returns 400, with a \u0060details\u0060 entry:\n- A missing or non-boolean \u0060include_buffers\u0060, or an empty body (\u0060invalid\u0060).\n- \u0060include_buffers: true\u0060 when \u0060destination_calendar.supports_buffers\u0060 is \u0060false\u0060 (\u0060invalid\u0060). The message is \u0060Buffer events can\u0027t be added to Outlook desktop calendars.\u0060\n- \u0060destination_calendar\u0060, or any other field that is not \u0060include_buffers\u0060 (\u0060unknown_field\u0060).\n- \u0060include_buffers: null\u0060 (\u0060blank\u0060).\n- A body that is JSON but not an object (\u0060bad_request\u0060).\n\n\u003CInfo title=\u0022Required scopes\u0022\u003E\n\u003E \u0060user_settings:write\u0060\n\u003C/Info\u003E",
+        "operationId": "UpdateUserCalendarSyncSettings",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "The user\u0027s UUID, or \u0060me\u0060 for the authenticated user.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "AAAAAAAAAAAAAAAA"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserCalendarSyncSettingsRequest"
+              },
+              "examples": {
+                "Stop adding buffers": {
+                  "value": {
+                    "include_buffers": false
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateUserCalendarSyncSettings200Response"
+                },
+                "examples": {
+                  "Stop adding buffers": {
+                    "value": {
+                      "resource": {
+                        "uri": "https://api.calendly.com/users/AAAAAAAAAAAAAAAA/calendar_sync_settings",
+                        "user": "https://api.calendly.com/users/AAAAAAAAAAAAAAAA",
+                        "include_buffers": false,
+                        "destination_calendar": {
+                          "calendar_account_kind": "google",
+                          "account_email": "pat@example.com",
+                          "name": "pat@example.com",
+                          "supports_buffers": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/INVALID_ARGUMENT"
+          },
+          "401": {
+            "$ref": "#/components/responses/UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "Permission denied or insufficient scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionDeniedAndScopesForbiddenResponseError"
+                },
+                "examples": {
+                  "Caller does not have access": {
+                    "value": {
+                      "title": "Permission Denied",
+                      "message": "You do not have permission to access this resource."
+                    }
+                  },
+                  "Caller has insufficient scope": {
+                    "value": {
+                      "title": "Insufficient scope",
+                      "message": "This operation requires the scopes listed in the \u0027required_scopes\u0027 array.",
+                      "required_scopes": [
+                        "availability:read",
+                        "availability:write",
+                        "event_guests:read",
+                        "event_types:write",
+                        "groups:read",
+                        "organizations:read",
+                        "routing_forms:read",
+                        "scheduled_events:read",
+                        "scheduled_events:write",
+                        "scheduling_links:write",
+                        "shares:write",
+                        "users:read",
+                        "webhooks:read",
+                        "webhooks:write"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NOT_FOUND"
+          },
+          "429": {
+            "$ref": "#/components/responses/RATE_LIMIT_EXCEEDED"
+          },
+          "500": {
+            "$ref": "#/components/responses/UNKNOWN"
+          },
+          "503": {
+            "$ref": "#/components/responses/SERVICE_UNAVAILABLE"
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          },
+          {
+            "personal_access_token": []
+          }
+        ],
+        "x-fern-ignore": true
       }
     },
     "/users/me/deletion": {
@@ -18787,6 +18920,24 @@
         "description": "Settings for how Calendly writes to the user\u0027s destination calendar.",
         "x-fern-ignore": true
       },
+      "UpdateUserCalendarSyncSettingsRequest": {
+        "title": "UpdateUserCalendarSyncSettingsRequest",
+        "minProperties": 1,
+        "required": [
+          "include_buffers"
+        ],
+        "type": "object",
+        "properties": {
+          "include_buffers": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 to add Event Type buffers to the destination calendar, \u0060false\u0060 to stop.",
+            "example": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "\u0060destination_calendar\u0060, including \u0060supports_buffers\u0060, is read-only; sending it returns 400. Other fields return 400 with the code \u0060unknown_field\u0060.",
+        "x-fern-ignore": true
+      },
       "DestinationCalendar": {
         "title": "DestinationCalendar",
         "required": [
@@ -25560,6 +25711,19 @@
         "description": "Service response"
       },
       "GetUserCalendarSyncSettings200Response": {
+        "required": [
+          "resource"
+        ],
+        "type": "object",
+        "properties": {
+          "resource": {
+            "$ref": "#/components/schemas/UserCalendarSyncSettings"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Service response"
+      },
+      "UpdateUserCalendarSyncSettings200Response": {
         "required": [
           "resource"
         ],

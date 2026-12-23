@@ -71,6 +71,45 @@ namespace Soenneker.Calendly.OpenApiClient.Users.Item.Calendar_sync_settings
             return await RequestAdapter.SendAsync<global::Soenneker.Calendly.OpenApiClient.Models.GetUserCalendarSyncSettings200Response>(requestInfo, global::Soenneker.Calendly.OpenApiClient.Models.GetUserCalendarSyncSettings200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
+        /// Updates the calendar sync settings of a user. Turns adding Event Type buffers to the destination calendar on or off.`uuid` must be the authenticated user or `me`. For any other user, the request returns 403.- The change applies to meetings booked or rescheduled afterward. Buffer events already on the calendar stay, and existing meetings do not get new ones.- Event Type buffer durations and scheduling protection do not change.- Setting the current value succeeds and returns the current state, except as described in the next bullet.- If `destination_calendar.supports_buffers` is `false`, sending `include_buffers: true` returns 400 and nothing is saved, even if the stored value is already `true`. Sending `include_buffers: false` succeeds for every destination calendar.- If `destination_calendar` is `null`, the value is saved and takes effect once the user selects a calendar to add events to.- If the user later changes their destination calendar, the setting applies to the new calendar.- `destination_calendar`, including `supports_buffers`, is read-only; sending it returns 400.Each of these errors returns 400, with a `details` entry:- A missing or non-boolean `include_buffers`, or an empty body (`invalid`).- `include_buffers: true` when `destination_calendar.supports_buffers` is `false` (`invalid`). The message is `Buffer events can&apos;t be added to Outlook desktop calendars.`- `destination_calendar`, or any other field that is not `include_buffers` (`unknown_field`).- `include_buffers: null` (`blank`).- A body that is JSON but not an object (`bad_request`).&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `user_settings:write`&lt;/Info&gt;
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Calendly.OpenApiClient.Models.UpdateUserCalendarSyncSettings200Response"/></returns>
+        /// <param name="body">`destination_calendar`, including `supports_buffers`, is read-only; sending it returns 400. Other fields return 400 with the code `unknown_field`.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.InvalidArgumentResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.UnauthenticatedResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.PermissionDeniedAndScopesForbiddenResponseError">When receiving a 403 status code</exception>
+        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.NotFoundResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.RateLimitExceededResponse">When receiving a 429 status code</exception>
+        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.UnknownResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.Calendly.OpenApiClient.Models.ServiceUnavailableResponse">When receiving a 503 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.Calendly.OpenApiClient.Models.UpdateUserCalendarSyncSettings200Response?> PatchAsync(global::Soenneker.Calendly.OpenApiClient.Models.UpdateUserCalendarSyncSettingsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.Calendly.OpenApiClient.Models.UpdateUserCalendarSyncSettings200Response> PatchAsync(global::Soenneker.Calendly.OpenApiClient.Models.UpdateUserCalendarSyncSettingsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Soenneker.Calendly.OpenApiClient.Models.InvalidArgumentResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Calendly.OpenApiClient.Models.UnauthenticatedResponse.CreateFromDiscriminatorValue },
+                { "403", global::Soenneker.Calendly.OpenApiClient.Models.PermissionDeniedAndScopesForbiddenResponseError.CreateFromDiscriminatorValue },
+                { "404", global::Soenneker.Calendly.OpenApiClient.Models.NotFoundResponse.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.Calendly.OpenApiClient.Models.RateLimitExceededResponse.CreateFromDiscriminatorValue },
+                { "500", global::Soenneker.Calendly.OpenApiClient.Models.UnknownResponse.CreateFromDiscriminatorValue },
+                { "503", global::Soenneker.Calendly.OpenApiClient.Models.ServiceUnavailableResponse.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.Calendly.OpenApiClient.Models.UpdateUserCalendarSyncSettings200Response>(requestInfo, global::Soenneker.Calendly.OpenApiClient.Models.UpdateUserCalendarSyncSettings200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Returns a single calendar sync settings resource for a user. It includes the destination calendar that the settings apply to.`uuid` must be the authenticated user or `me`. For any other user, the request returns 403.&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `user_settings:read`&lt;/Info&gt;
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -87,6 +126,28 @@ namespace Soenneker.Calendly.OpenApiClient.Users.Item.Calendar_sync_settings
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Updates the calendar sync settings of a user. Turns adding Event Type buffers to the destination calendar on or off.`uuid` must be the authenticated user or `me`. For any other user, the request returns 403.- The change applies to meetings booked or rescheduled afterward. Buffer events already on the calendar stay, and existing meetings do not get new ones.- Event Type buffer durations and scheduling protection do not change.- Setting the current value succeeds and returns the current state, except as described in the next bullet.- If `destination_calendar.supports_buffers` is `false`, sending `include_buffers: true` returns 400 and nothing is saved, even if the stored value is already `true`. Sending `include_buffers: false` succeeds for every destination calendar.- If `destination_calendar` is `null`, the value is saved and takes effect once the user selects a calendar to add events to.- If the user later changes their destination calendar, the setting applies to the new calendar.- `destination_calendar`, including `supports_buffers`, is read-only; sending it returns 400.Each of these errors returns 400, with a `details` entry:- A missing or non-boolean `include_buffers`, or an empty body (`invalid`).- `include_buffers: true` when `destination_calendar.supports_buffers` is `false` (`invalid`). The message is `Buffer events can&apos;t be added to Outlook desktop calendars.`- `destination_calendar`, or any other field that is not `include_buffers` (`unknown_field`).- `include_buffers: null` (`blank`).- A body that is JSON but not an object (`bad_request`).&lt;Info title=&quot;Required scopes&quot;&gt;&gt; `user_settings:write`&lt;/Info&gt;
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">`destination_calendar`, including `supports_buffers`, is read-only; sending it returns 400. Other fields return 400 with the code `unknown_field`.</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPatchRequestInformation(global::Soenneker.Calendly.OpenApiClient.Models.UpdateUserCalendarSyncSettingsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPatchRequestInformation(global::Soenneker.Calendly.OpenApiClient.Models.UpdateUserCalendarSyncSettingsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
